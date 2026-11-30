@@ -1,0 +1,244 @@
+<script setup lang="ts">
+import site from "../data/site.json";
+import packagesData from "../data/packages.json";
+
+const paketUnggulan = packagesData.slice(0, 3);
+
+const galeriPreview = [
+  "/images/placeholder-umrah.svg",
+  "/images/placeholder-umrah.svg",
+  "/images/placeholder-umrah.svg",
+  "/images/placeholder-umrah.svg",
+].slice(0, 4);
+
+useHead({
+  title: "Beranda — Samira Travel",
+  meta: [
+    {
+      name: "description",
+      content: "Samira Travel agen travel Umrah dan Haji terpercaya. Paket lengkap, bimbingan ibadah, hotel dekat Masjid, dan izin resmi Kemenag.",
+    },
+    { property: "og:title", content: "Beranda — Samira Travel" },
+  ],
+});
+</script>
+
+<template>
+  <div>
+    <!-- ===== HERO (navy elegant) ===== -->
+    <section class="relative overflow-hidden bg-primary-950 text-white">
+      <div class="absolute inset-0">
+        <img
+          src="/images/placeholder-umrah.svg"
+          alt="Suasana Masjidil Haram"
+          class="h-full w-full object-cover opacity-30"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-900/85 to-primary-800/40"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-secondary-400/30 bg-secondary-400/10 px-4 py-1.5 text-sm font-medium text-secondary-300">
+            ✨ {{ site.tagline }}
+          </span>
+          <h1 class="mt-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Wujudkan Panggilan
+            <span class="text-secondary-400">Umrah</span>
+            Anda Bersama Kami
+          </h1>
+          <p class="mt-6 text-lg leading-relaxed text-slate-300">
+            Samira Travel mendampingi Anda menuju Baitullah dengan nyaman, aman, dan penuh keberkahan.
+            Paket lengkap, bimbingan ibadah, serta hotel dekat Masjid.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <NuxtLink
+              to="/paket-umrah"
+              class="rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:from-secondary-600 hover:to-secondary-800"
+            >
+              Lihat Paket Umrah
+            </NuxtLink>
+            <NuxtLink
+              to="/kontak"
+              class="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+            >
+              Hubungi Kami
+            </NuxtLink>
+          </div>
+
+          <!-- Stats -->
+          <div class="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8 text-center sm:max-w-md">
+            <div>
+              <p class="text-3xl font-extrabold text-secondary-400">10+</p>
+              <p class="mt-1 text-xs text-slate-300">Tahun Pengalaman</p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-secondary-400">5.000+</p>
+              <p class="mt-1 text-xs text-slate-300">Jamaah Berangkat</p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-secondary-400">100%</p>
+              <p class="mt-1 text-xs text-slate-300">Izin Resmi Kemenag</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TENTANG SINGKAT ===== -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div class="relative">
+          <img
+            src="/images/placeholder-umrah.svg"
+            alt="Samira Travel"
+            class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+          />
+          <div class="absolute -bottom-6 -right-4 rounded-2xl bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-4 text-white shadow-lg sm:-right-6">
+            <p class="text-3xl font-extrabold">5.000+</p>
+            <p class="text-sm font-medium">Jamaah Bahagia</p>
+          </div>
+        </div>
+        <div>
+          <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Tentang Kami</span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Perjalanan Ibadah yang Aman &amp; Bermakna
+          </h2>
+          <p class="mt-5 leading-relaxed text-slate-600">
+            {{ site.description }}
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              Terdaftar &amp; berizin resmi Kemenag
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              Bimbingan Muthawif berpengalaman
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              Hotel dekat Masjid Nabawi &amp; Masjidil Haram
+            </li>
+          </ul>
+          <NuxtLink
+            to="/tentang"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary-800 to-primary-900 px-6 py-3 text-sm font-bold text-white transition hover:from-primary-700 hover:to-primary-800"
+          >
+            Baca Selengkapnya
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAKET UNGGULAN ===== -->
+    <section class="bg-slate-50 py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Paket Kami</span>
+            <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+              Paket Umrah Pilihan
+            </h2>
+            <p class="mt-3 max-w-xl text-slate-600">
+              Pilih paket yang sesuai kebutuhan Anda, semuanya sudah termasuk visa, tiket, hotel, dan bimbingan ibadah.
+            </p>
+          </div>
+          <NuxtLink
+            to="/paket-umrah"
+            class="shrink-0 rounded-full border border-primary-800 px-6 py-3 text-sm font-bold text-primary-800 transition hover:bg-gradient-to-br hover:from-primary-800 hover:to-primary-900 hover:text-white"
+          >
+            Lihat Semua Paket
+          </NuxtLink>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <PackageCard v-for="p in paketUnggulan" :key="p.id" :paket="p" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALERI SINGKAT ===== -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Galeri</span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Jejak Langkah Jamaah Kami
+          </h2>
+        </div>
+        <NuxtLink to="/galeri" class="shrink-0 rounded-full border border-primary-800 px-6 py-3 text-sm font-bold text-primary-800 transition hover:bg-gradient-to-br hover:from-primary-800 hover:to-primary-900 hover:text-white">
+          Lihat Semua
+        </NuxtLink>
+      </div>
+      <div class="mt-10">
+        <GalleryGrid :foto="galeriPreview" />
+      </div>
+    </section>
+
+    <!-- ===== VIDEO ===== -->
+    <section class="bg-gradient-to-br from-primary-50 to-primary-100 py-16 lg:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Video</span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Saksikan Perjalanan Kami
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-slate-600">
+            Kenali Samira Travel lebih dekat melalui video profil kami.
+          </p>
+        </div>
+        <div class="mt-10">
+          <VideoEmbed video-id="ScMzIyxiL8M" judul="Profil Samira Travel" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA KONTAK ===== -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 to-primary-950 p-8 text-white shadow-xl ring-1 ring-primary-800 sm:p-12">
+        <div class="grid items-center gap-8 lg:grid-cols-2">
+          <div>
+            <span class="inline-block rounded-full border border-secondary-400/30 bg-secondary-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-300">Konsultasi Gratis</span>
+            <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">
+              Siap Berangkat Umrah?
+            </h2>
+            <p class="mt-3 text-slate-400">
+              Konsultasi gratis dengan tim kami. Kami siap membantu merencanakan perjalanan ibadah Anda.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4 lg:justify-end">
+            <a
+              :href="`https://wa.me/${site.whatsapp}?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20umrah`"
+              target="_blank"
+              class="rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-7 py-3.5 text-sm font-bold text-white transition hover:from-secondary-600 hover:to-secondary-800"
+            >
+              WhatsApp Kami
+            </a>
+            <NuxtLink
+              to="/kontak"
+              class="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+            >
+              Halaman Kontak
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>

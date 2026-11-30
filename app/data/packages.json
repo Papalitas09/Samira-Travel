@@ -1,0 +1,61 @@
+[
+  {
+    "id": "ekonomi-9",
+    "nama": "Paket Umrah Hemat",
+    "tipe": "Ekonomi",
+    "harga": 32500000,
+    "durasi": "9 Hari · 8 Malam",
+    "maskapai": "Saudi Airlines / Lion Air",
+    "hotel": "Madinah & Makkah ±300m dari Masjid",
+    "fasilitas": [
+      "Visa Umrah",
+      "Tiket pesawat pulang-pergi",
+      "Transportasi bus ber-AC",
+      "Makan 3x sehari",
+      "Bimbingan ibadah (Muthawif)",
+      "Air Zamzam 5 liter"
+    ],
+    "unggulan": false
+  },
+  {
+    "id": "standar-12",
+    "nama": "Paket Umrah Standar",
+    "tipe": "Standar",
+    "harga": 39500000,
+    "durasi": "12 Hari · 11 Malam",
+    "maskapai": "Saudi Airlines",
+    "hotel": "Madinah & Makkah ±150m dari Masjid",
+    "fasilitas": [
+      "Visa Umrah",
+      "Tiket pesawat pulang-pergi",
+      "Transportasi bus ber-AC",
+      "Makan 3x sehari",
+      "Bimbingan ibadah (Muthawif)",
+      "Air Zamzam 5 liter",
+      "Tour Ziarah",
+      "Asuransi perjalanan"
+    ],
+    "unggulan": true
+  },
+  {
+    "id": "deluxe-15",
+    "nama": "Paket Umrah Deluxe VIP",
+    "tipe": "Deluxe",
+    "harga": 56500000,
+    "durasi": "15 Hari · 14 Malam",
+    "maskapai": "Gulf Air / Emirates",
+    "hotel": "Madinah & Makkah ±50m dari Masjid (Hotel bintang 5)",
+    "fasilitas": [
+      "Visa Umrah",
+      "Tiket pesawat pulang-pergi",
+      "Transportasi private premium",
+      "Makan buffet 3x sehari",
+      "Bimbingan ibadah khusus",
+      "Air Zamzam 5 liter",
+      "Tour Ziarah lengkap",
+      "Asuransi perjalanan",
+      "Koper & perlengkapan ibadah"
+    ],
+    "unggulan": false
+  }
+]

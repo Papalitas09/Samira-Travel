@@ -1,0 +1,43 @@
+{
+  "name": "Samira Travel",
+  "shortName": "Samira",
+  "tagline": "Agen Travel Umrah & Haji Terpercaya",
+  "description": "Samira Travel adalah agen perjalanan yang mengkhususkan diri dalam layanan Umrah dan Haji dengan bimbingan ibadah yang berpengalaman, hotel dekat Masjid, dan pelayanan yang memuaskan.",
+  "phone": "+62 812-3456-7890",
+  "whatsapp": "6281234567890",
+  "email": "info@samiratravel.id",
+  "address": "Jl. Contoh Raya No. 123, Kota Jakarta Selatan, DKI Jakarta, Indonesia",
+  "operationalHours": "Senin - Sabtu: 08.00 - 20.00 WIB",
+  "social": {
+    "instagram": {
+      "label": "Instagram",
+      "url": "https://instagram.com/samiratravel",
+      "handle": "@samiratravel"
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "url": "https://tiktok.com/@samiratravel",
+      "handle": "@samiratravel"
+    },
+    "facebook": {
+      "label": "Facebook",
+      "url": "https://facebook.com/samiratravel",
+      "handle": "Samira Travel"
+    },
+    "youtube": {
+      "label": "YouTube",
+      "url": "https://youtube.com/@samiratravel",
+      "handle": "@samiratravel"
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "url": "https://wa.me/6281234567890",
+      "handle": "Admin Samira Travel"
+    },
+    "email": {
+      "label": "Email",
+      "url": "mailto:info@samiratravel.id",
+      "handle": "info@samiratravel.id"
+    }
+  }
+}
