@@ -5,6 +5,6 @@
       <slot />
     </main>
     <Footer />
-    <BackToTop />
+    <WhatsAppFloat />
   </div>
 </template>

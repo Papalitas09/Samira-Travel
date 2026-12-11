@@ -28,8 +28,8 @@ const formatRupiah = (value: number) =>
     class="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100 transition hover:shadow-xl hover:-translate-y-1"
   >
     <!-- Badge unggulan -->
-    <div v-if="paket.unggulan" class="absolute right-4 top-4 z-10">
-      <span class="rounded-full bg-gradient-to-br from-secondary-400 to-secondary-600 px-3 py-1 text-xs font-bold text-white shadow">
+    <div v-if="paket.unggulan" class="absolute right-2 top-2 z-10 sm:right-4 sm:top-4">
+      <span class="rounded-full bg-gradient-to-br from-secondary-400 to-secondary-600 px-2.5 py-1 text-[10px] font-bold text-white shadow sm:px-3 sm:text-xs">
         ⭐ Unggulan
       </span>
     </div>
