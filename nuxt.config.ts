@@ -41,6 +41,12 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'canonical', href: 'https://samiratravel.id/' },
       ],
+      script: [
+        { src: 'https://www.googletagmanager.com/gtag/js?id=G-89K45WQ1NB', async: true },
+        {
+          innerHTML: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-89K45WQ1NB');`,
+        },
+      ],
       style: [
         {
           // Critical CSS: stabilkan struktur inti sebelum bundle style tiba (mengurangi FOUC di dev)

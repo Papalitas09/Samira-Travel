@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import site from "../data/site.json";
 
-defineProps<{
+const props = defineProps<{
   paket: {
     id: string;
     nama: string;
@@ -14,6 +14,12 @@ defineProps<{
     unggulan: boolean;
   };
 }>();
+
+const { trackEvent } = useAnalytics();
+
+function handleOrderClick() {
+  trackEvent("click_whatsapp_package", { package_name: props.paket.nama });
+}
 
 const formatRupiah = (value: number) =>
   new Intl.NumberFormat("id-ID", {
@@ -99,6 +105,7 @@ const formatRupiah = (value: number) =>
           :href="`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Assalamualaikum, saya tertarik dengan ' + paket.nama + ' (Rp ' + formatRupiah(paket.harga) + '). Mohon info lebih lanjut.')}`"
           target="_blank"
           class="w-full rounded-full bg-gradient-to-br from-primary-800 to-primary-900 px-5 py-3 text-center text-sm font-bold text-white transition hover:from-primary-700 hover:to-primary-800"
+          @click="handleOrderClick"
         >
           Pesan Paket Ini
         </a>

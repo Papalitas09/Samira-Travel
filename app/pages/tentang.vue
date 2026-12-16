@@ -52,7 +52,12 @@ const faqs = [
     <!-- Tentang -->
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div class="grid items-center gap-12 lg:grid-cols-2">
-        <div>
+        <img
+          src="/images/placeholder-umrah.svg"
+          alt="Tentang Samira Travel"
+          class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl lg:order-2"
+        />
+        <div class="lg:order-1">
           <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Siapa Kami</span>
           <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
             {{ site.name }}
@@ -66,13 +71,38 @@ const faqs = [
             Karena itu, kami hadir sebagai mitra terpercaya sejak perencanaan hingga kembali ke tanah air.
           </p>
         </div>
-        <img
-          src="/images/placeholder-umrah.svg"
-          alt="Tentang Samira Travel"
-          class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
-        />
       </div>
     </section>
+
+    <!-- Sejarah & Perjalanan -->
+    <section class="py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <img
+            src="/images/placeholder-umrah.svg"
+            alt="Perjalanan Samira Travel"
+            class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+          />
+          <div>
+            <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Sejarah Kami</span>
+            <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Perjalanan Samira Travel</h2>
+            <p class="mt-5 leading-relaxed text-slate-600">
+              Berawal dari niat tulus untuk melayani, Samira Travel lahir dari keprihatinan atas banyaknya
+              jamaah yang kebingungan dan kurang nyaman dalam mengurus perjalanan ibadah. Kami memulai dengan
+              melayani keluarga dan kerabat terdekat dengan sepenuh hati, menjaga kepercayaan sejak perjalanan pertama.
+            </p>
+            <p class="mt-4 leading-relaxed text-slate-600">
+              Dengan reputasi yang terus terjaga, jangkauan kami meluas ke berbagai daerah. Kini Samira Travel telah
+              memberangkatkan ribuan jamaah ke Tanah Suci, berizin resmi Kemenag, dan terus berinovasi agar setiap
+              jamaah merasakan kekhusyukan ibadah dengan aman, nyaman, dan tenang.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penghargaan & Rekor -->
+    <PrestasiAwards />
 
     <!-- Visi Misi -->
     <section class="bg-slate-50 py-16 lg:py-20">

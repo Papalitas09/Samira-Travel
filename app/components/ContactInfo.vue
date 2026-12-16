@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import site from "../data/site.json";
 
+const { trackEvent } = useAnalytics();
+
+function handleSocialClick(key: string) {
+  trackEvent("click_social", { media: key });
+}
+
 const contactCards = [
   {
     key: "whatsapp",
@@ -57,6 +63,7 @@ const contactCards = [
         target="_blank"
         rel="noopener"
         class="group flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100 transition hover:shadow-lg hover:-translate-y-0.5"
+        @click="handleSocialClick(c.key)"
       >
         <span
           class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white"

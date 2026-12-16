@@ -146,6 +146,9 @@ useHead({
       </div>
     </section>
 
+    <!-- ===== PENGHARGAAN & REKOR ===== -->
+    <PrestasiAwards />
+
     <!-- ===== PAKET UNGGULAN ===== -->
     <section class="bg-slate-50 py-16 lg:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
