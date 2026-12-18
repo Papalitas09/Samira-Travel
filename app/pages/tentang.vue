@@ -41,11 +41,11 @@ const faqs = [
 <template>
   <div>
     <!-- Page header -->
-    <section class="bg-primary-950 py-16 text-white">
+    <section class="bg-primary-100 py-16 text-primary-950">
       <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <h1 class="text-4xl font-extrabold sm:text-5xl">Tentang Kami</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-slate-400">Mengenal lebih dekat {{ site.name }}</p>
-        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-400 to-transparent"></div>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">Mengenal lebih dekat {{ site.name }}</p>
+        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-500 to-transparent"></div>
       </div>
     </section>
 
@@ -105,7 +105,7 @@ const faqs = [
     <PrestasiAwards />
 
     <!-- Visi Misi -->
-    <section class="bg-slate-50 py-16 lg:py-20">
+    <section class="bg-primary-100/60 py-16 lg:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid gap-8 lg:grid-cols-3">
           <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100">
@@ -164,7 +164,7 @@ const faqs = [
     </section>
 
     <!-- FAQ -->
-    <section class="bg-slate-50 py-16 lg:py-20">
+    <section class="bg-primary-100/60 py-16 lg:py-20">
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div class="text-center">
           <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">FAQ</span>
@@ -186,7 +186,7 @@ const faqs = [
               <span class="font-semibold text-slate-900">{{ item.q }}</span>
               <span
                 class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition"
-                :class="openIndex === index ? 'bg-primary-800 text-white rotate-180' : 'bg-primary-50 text-primary-800'"
+                :class="openIndex === index ? 'bg-secondary-600 text-white rotate-180' : 'bg-primary-100 text-primary-800'"
               >
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />

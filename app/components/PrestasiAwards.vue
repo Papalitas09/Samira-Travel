@@ -125,7 +125,7 @@ const awards = [
             type="button"
             :aria-label="`Ke foto ${index + 1}`"
             class="h-2.5 rounded-full transition-all"
-            :class="activeIndex === index ? 'w-6 bg-primary-800' : 'w-2.5 bg-slate-300'"
+            :class="activeIndex === index ? 'w-6 bg-secondary-600' : 'w-2.5 bg-slate-300'"
             @click="goTo(index)"
           ></button>
         </div>
@@ -146,7 +146,7 @@ const awards = [
 
     <!-- Rekor (Bullet List) -->
     <div class="mt-14 grid gap-12 lg:grid-cols-2">
-      <div class="rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-100 sm:p-9">
+      <div class="rounded-3xl bg-primary-100/60 p-7 ring-1 ring-primary-200 sm:p-9">
         <div class="flex items-center gap-3">
           <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm ring-1 ring-slate-100">🌐</span>
           <div>
@@ -157,7 +157,7 @@ const awards = [
 
         <ul class="mt-6 space-y-5">
           <li v-for="(item, index) in records" :key="index" class="flex gap-3.5">
-            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-800 text-xs font-bold text-white">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-600 text-xs font-bold text-white">
               {{ index + 1 }}
             </span>
             <div>
@@ -172,7 +172,7 @@ const awards = [
       </div>
 
       <!-- Penghargaan (Bullet List) -->
-      <div class="rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-100 sm:p-9">
+      <div class="rounded-3xl bg-primary-100/60 p-7 ring-1 ring-primary-200 sm:p-9">
         <div class="flex items-center gap-3">
           <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm ring-1 ring-slate-100">🎖️</span>
           <div>

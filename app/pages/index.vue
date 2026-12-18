@@ -25,29 +25,29 @@ useHead({
 
 <template>
   <div>
-    <!-- ===== HERO (navy elegant) ===== -->
-    <section class="relative overflow-hidden bg-primary-950 text-white">
+    <!-- ===== HERO (light blue) ===== -->
+    <section class="relative overflow-hidden bg-primary-100 text-primary-950">
       <div class="absolute inset-0">
         <img
           src="/images/placeholder-umrah.svg"
           alt="Suasana Masjidil Haram"
-          class="h-full w-full object-cover opacity-30"
+          class="h-full w-full object-cover opacity-20"
           loading="eager"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-900/85 to-primary-800/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-100 via-primary-100/85 to-primary-200/40"></div>
       </div>
 
       <div class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
         <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-2 rounded-full border border-secondary-400/30 bg-secondary-400/10 px-4 py-1.5 text-sm font-medium text-secondary-300">
+          <span class="inline-flex items-center gap-2 rounded-full border border-secondary-500/30 bg-secondary-500/10 px-4 py-1.5 text-sm font-medium text-secondary-700">
             ✨ {{ site.tagline }}
           </span>
           <h1 class="mt-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
             Wujudkan Panggilan
-            <span class="text-secondary-400">Umrah</span>
+            <span class="text-secondary-600">Umrah</span>
             Anda Bersama Kami
           </h1>
-          <p class="mt-6 text-lg leading-relaxed text-slate-300">
+          <p class="mt-6 text-lg leading-relaxed text-slate-600">
             Samira Travel mendampingi Anda menuju Baitullah dengan nyaman, aman, dan penuh keberkahan.
             Paket lengkap, bimbingan ibadah, serta hotel dekat Masjid.
           </p>
@@ -60,25 +60,25 @@ useHead({
             </NuxtLink>
             <NuxtLink
               to="/kontak"
-              class="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+              class="rounded-full border border-primary-400 bg-white/60 px-7 py-3.5 text-sm font-bold text-primary-800 backdrop-blur transition hover:bg-white"
             >
               Hubungi Kami
             </NuxtLink>
           </div>
 
           <!-- Stats -->
-          <div class="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8 text-center sm:max-w-md">
+          <div class="mt-12 grid grid-cols-3 gap-6 border-t border-primary-200 pt-8 text-center sm:max-w-md">
             <div>
-              <p class="text-3xl font-extrabold text-secondary-400">10+</p>
-              <p class="mt-1 text-xs text-slate-300">Tahun Pengalaman</p>
+              <p class="text-3xl font-extrabold text-secondary-600">10+</p>
+              <p class="mt-1 text-xs text-slate-600">Tahun Pengalaman</p>
             </div>
             <div>
-              <p class="text-3xl font-extrabold text-secondary-400">5.000+</p>
-              <p class="mt-1 text-xs text-slate-300">Jamaah Berangkat</p>
+              <p class="text-3xl font-extrabold text-secondary-600">5.000+</p>
+              <p class="mt-1 text-xs text-slate-600">Jamaah Berangkat</p>
             </div>
             <div>
-              <p class="text-3xl font-extrabold text-secondary-400">100%</p>
-              <p class="mt-1 text-xs text-slate-300">Izin Resmi Kemenag</p>
+              <p class="text-3xl font-extrabold text-secondary-600">100%</p>
+              <p class="mt-1 text-xs text-slate-600">Izin Resmi Kemenag</p>
             </div>
           </div>
         </div>
@@ -135,7 +135,7 @@ useHead({
           </ul>
           <NuxtLink
             to="/tentang"
-            class="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary-800 to-primary-900 px-6 py-3 text-sm font-bold text-white transition hover:from-primary-700 hover:to-primary-800"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-3 text-sm font-bold text-white transition hover:from-secondary-600 hover:to-secondary-800"
           >
             Baca Selengkapnya
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -150,7 +150,7 @@ useHead({
     <PrestasiAwards />
 
     <!-- ===== PAKET UNGGULAN ===== -->
-    <section class="bg-slate-50 py-16 lg:py-20">
+    <section class="bg-primary-100/60 py-16 lg:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -164,7 +164,7 @@ useHead({
           </div>
           <NuxtLink
             to="/paket-umrah"
-            class="shrink-0 rounded-full border border-primary-800 px-6 py-3 text-sm font-bold text-primary-800 transition hover:bg-gradient-to-br hover:from-primary-800 hover:to-primary-900 hover:text-white"
+            class="shrink-0 rounded-full border border-secondary-600 px-6 py-3 text-sm font-bold text-secondary-700 transition hover:bg-gradient-to-br hover:from-secondary-500 hover:to-secondary-700 hover:text-white"
           >
             Lihat Semua Paket
           </NuxtLink>
@@ -185,7 +185,7 @@ useHead({
             Jejak Langkah Jamaah Kami
           </h2>
         </div>
-        <NuxtLink to="/galeri" class="shrink-0 rounded-full border border-primary-800 px-6 py-3 text-sm font-bold text-primary-800 transition hover:bg-gradient-to-br hover:from-primary-800 hover:to-primary-900 hover:text-white">
+        <NuxtLink to="/galeri" class="shrink-0 rounded-full border border-secondary-600 px-6 py-3 text-sm font-bold text-secondary-700 transition hover:bg-gradient-to-br hover:from-secondary-500 hover:to-secondary-700 hover:text-white">
           Lihat Semua
         </NuxtLink>
       </div>
@@ -195,7 +195,7 @@ useHead({
     </section>
 
     <!-- ===== VIDEO ===== -->
-    <section class="bg-gradient-to-br from-primary-50 to-primary-100 py-16 lg:py-20">
+    <section class="bg-gradient-to-br from-white to-primary-100 py-16 lg:py-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div class="text-center">
           <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Video</span>
@@ -214,14 +214,14 @@ useHead({
 
     <!-- ===== CTA KONTAK ===== -->
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-      <div class="overflow-hidden rounded-3xl bg-gradient-to-br from-primary-900 to-primary-950 p-8 text-white shadow-xl ring-1 ring-primary-800 sm:p-12">
+      <div class="overflow-hidden rounded-3xl bg-gradient-to-br from-primary-100 to-primary-200 p-8 text-primary-950 shadow-xl ring-1 ring-primary-200 sm:p-12">
         <div class="grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <span class="inline-block rounded-full border border-secondary-400/30 bg-secondary-400/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-300">Konsultasi Gratis</span>
+            <span class="inline-block rounded-full border border-secondary-500/30 bg-secondary-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-700">Konsultasi Gratis</span>
             <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">
               Siap Berangkat Umrah?
             </h2>
-            <p class="mt-3 text-slate-400">
+            <p class="mt-3 text-slate-600">
               Konsultasi gratis dengan tim kami. Kami siap membantu merencanakan perjalanan ibadah Anda.
             </p>
           </div>
@@ -235,7 +235,7 @@ useHead({
             </a>
             <NuxtLink
               to="/kontak"
-              class="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+              class="rounded-full border border-primary-400 bg-white/60 px-7 py-3.5 text-sm font-bold text-primary-800 backdrop-blur transition hover:bg-white"
             >
               Halaman Kontak
             </NuxtLink>

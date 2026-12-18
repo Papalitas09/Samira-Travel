@@ -26,18 +26,15 @@ const socials = [
 </script>
 
 <template>
-  <footer class="site-footer bg-primary-950 text-slate-300 w-full">
+  <footer class="site-footer bg-primary-100 text-slate-700 w-full">
     <div class="mx-auto max-w-7xl px-4 py-14 min-h-[320px] sm:px-6 lg:px-8">
       <div class="grid gap-10 md:grid-cols-4">
         <!-- Brand -->
         <div class="md:col-span-2">
-          <div class="flex items-center gap-2.5">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 text-white text-xl font-extrabold shadow-sm">
-              ح
-            </span>
-            <span class="text-lg font-extrabold text-white">{{ site.name }}</span>
-          </div>
-          <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+          <NuxtLink to="/" class="inline-flex">
+            <img src="assets/images/logo.webp" alt="Logo" class="h-10 w-auto" />
+          </NuxtLink>
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-500">
             {{ site.description }}
           </p>
           <div class="mt-6 flex gap-3">
@@ -47,7 +44,7 @@ const socials = [
               :href="site.social[s.key].url"
               target="_blank"
               rel="noopener"
-              class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-900 text-slate-300 ring-1 ring-primary-800 transition hover:bg-secondary-600 hover:text-white"
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 ring-1 ring-primary-200 transition hover:bg-secondary-600 hover:text-white"
               :aria-label="site.social[s.key].label"
               @click="handleSocialFooterClick(s.key)"
             >
@@ -69,10 +66,10 @@ const socials = [
 
         <!-- Quick links -->
         <div>
-          <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-secondary-300">Menu</h3>
+          <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-secondary-700">Menu</h3>
           <ul class="mt-4 space-y-2.5">
             <li v-for="link in quickLinks" :key="link.to">
-              <NuxtLink :to="link.to" class="text-sm text-slate-300 visited:text-slate-300 transition hover:text-secondary-300 visited:hover:text-secondary-300">
+              <NuxtLink :to="link.to" class="text-sm text-slate-600 visited:text-slate-600 transition hover:text-secondary-700 visited:hover:text-secondary-700">
                 {{ link.label }}
               </NuxtLink>
             </li>
@@ -81,36 +78,36 @@ const socials = [
 
         <!-- Contact -->
         <div>
-          <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-secondary-300">Kontak</h3>
-          <ul class="mt-4 space-y-3 text-sm text-slate-400">
+          <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-secondary-700">Kontak</h3>
+          <ul class="mt-4 space-y-3 text-sm text-slate-600">
             <li class="flex items-start gap-2.5">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-secondary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
               <span>{{ site.address }}</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-secondary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <a :href="`tel:${site.phone.replace(/[^0-9+]/g, '')}`" class="transition hover:text-secondary-300">{{ site.phone }}</a>
+              <a :href="`tel:${site.phone.replace(/[^0-9+]/g, '')}`" class="transition hover:text-secondary-700">{{ site.phone }}</a>
             </li>
             <li class="flex items-start gap-2.5">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-secondary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <a :href="`mailto:${site.email}`" class="transition hover:text-secondary-300">{{ site.email }}</a>
+              <a :href="`mailto:${site.email}`" class="transition hover:text-secondary-700">{{ site.email }}</a>
             </li>
           </ul>
         </div>
       </div>
     </div>
 
-    <div class="border-t border-primary-900">
+    <div class="border-t border-primary-200">
       <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">
         <span>© {{ year }} {{ site.name }}. Seluruh hak cipta dilindungi.</span>
-        <span class="text-secondary-400/70">Layanan Umrah &amp; Haji dengan Izin Resmi Kemenag</span>
+        <span class="text-secondary-600/70">Layanan Umrah &amp; Haji dengan Izin Resmi Kemenag</span>
       </div>
     </div>
   </footer>

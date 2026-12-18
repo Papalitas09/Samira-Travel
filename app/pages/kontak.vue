@@ -16,13 +16,13 @@ useHead({
 <template>
   <div>
     <!-- Page header -->
-    <section class="bg-primary-950 py-16 text-white">
+    <section class="bg-primary-100 py-16 text-primary-950">
       <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <h1 class="text-4xl font-extrabold sm:text-5xl">Kontak Kami</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-slate-400">
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">
           Hubungi kami melalui berbagai platform yang tersedia. Kami siap melayani Anda.
         </p>
-        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-400 to-transparent"></div>
+        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-500 to-transparent"></div>
       </div>
     </section>
 
@@ -83,7 +83,7 @@ useHead({
             <a
               :href="`https://wa.me/${site.whatsapp}?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20umrah`"
               target="_blank"
-              class="block w-full rounded-full bg-gradient-to-br from-primary-800 to-primary-900 px-5 py-3.5 text-sm font-bold text-white text-center transition hover:from-primary-700 hover:to-primary-800"
+              class="block w-full rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-5 py-3.5 text-sm font-bold text-white text-center transition hover:from-secondary-600 hover:to-secondary-800"
             >
               Kirim via WhatsApp
             </a>

@@ -16,13 +16,13 @@ useHead({
 <template>
   <div>
     <!-- Page header -->
-    <section class="bg-primary-950 py-16 text-white">
+    <section class="bg-primary-100 py-16 text-primary-950">
       <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <h1 class="text-4xl font-extrabold sm:text-5xl">Paket Umrah</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-slate-400">
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">
           Pilih paket yang sesuai dengan kebutuhan dan budget Anda. Semua sudah termasuk visa, tiket, hotel, dan bimbingan ibadah.
         </p>
-        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-400 to-transparent"></div>
+        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-500 to-transparent"></div>
       </div>
     </section>
 
@@ -33,7 +33,7 @@ useHead({
       </div>
 
       <!-- Catatan -->
-      <div class="mt-14 rounded-2xl bg-primary-50 p-6 text-sm text-primary-900 ring-1 ring-primary-100 sm:p-8">
+      <div class="mt-14 rounded-2xl bg-primary-100/60 p-6 text-sm text-primary-900 ring-1 ring-primary-200 sm:p-8">
         <h3 class="font-bold text-primary-900">📌 Catatan Penting</h3>
         <ul class="mt-3 list-inside list-disc space-y-1.5 text-primary-800">
           <li>Harga dapat berubah sewaktu-waktu mengikuti kurs &amp; kebijakan maskapai.</li>

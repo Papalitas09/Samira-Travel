@@ -20,18 +20,12 @@ const mobileOpen = ref(false);
 </script>
 
 <template>
-  <header class="site-header sticky top-0 z-50 bg-primary-950 border-b border-primary-800 shadow-lg">
+  <header class="site-header sticky top-0 z-50 bg-primary-100 border-b border-primary-200 shadow-lg">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex h-16 items-center justify-between">
         <!-- Logo -->
         <NuxtLink to="/" class="flex items-center gap-2.5">
-          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 text-white text-xl font-extrabold shadow-sm">
-            ح
-          </span>
-          <span class="leading-tight">
-            <span class="block text-lg font-extrabold text-white">{{ site.shortName }}</span>
-            <span class="block text-[11px] font-medium tracking-[0.2em] text-secondary-300">Umrah &amp; Haji</span>
-          </span>
+          <img src="assets/images/logo.webp" alt="Logo" class="h-10 w-auto" />
         </NuxtLink>
 
         <!-- Desktop nav -->
@@ -42,15 +36,15 @@ const mobileOpen = ref(false);
             :to="link.to"
             class="rounded-full px-4 py-2 text-sm font-semibold transition"
             :class="isActive(link.to)
-              ? 'bg-gradient-to-br from-secondary-400 to-secondary-600 text-primary-950 visited:text-primary-950 shadow-sm'
-              : 'text-primary-200 visited:text-primary-200 hover:bg-white/10 hover:text-white visited:hover:text-white'"
+              ? 'bg-gradient-to-br from-secondary-500 to-secondary-700 text-white visited:text-white shadow-sm'
+              : 'text-primary-800 visited:text-primary-800 hover:bg-white hover:text-primary-950 visited:hover:text-primary-950'"
           >
             {{ link.label }}
           </NuxtLink>
           <NuxtLink
             :to="`https://wa.me/?text=Assalamualaikum,%20saya%20ingin%20bertanya%20tentang%20paket%20umrah`"
             target="_blank"
-            class="ml-3 rounded-full bg-gradient-to-br from-secondary-400 to-secondary-600 px-5 py-2 text-sm font-bold text-primary-950 shadow-sm transition hover:from-secondary-500 hover:to-secondary-700"
+            class="ml-3 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:from-secondary-600 hover:to-secondary-800"
           >
             Pesan Sekarang
           </NuxtLink>
@@ -58,7 +52,7 @@ const mobileOpen = ref(false);
 
         <!-- Mobile toggle -->
         <button
-          class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-white hover:bg-primary-800"
+          class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-primary-800 hover:bg-primary-200"
           aria-label="Menu"
           @click="mobileOpen = !mobileOpen"
         >
@@ -73,7 +67,7 @@ const mobileOpen = ref(false);
     </div>
 
     <!-- Mobile menu -->
-    <div v-if="mobileOpen" class="md:hidden border-t border-primary-800 bg-primary-950">
+    <div v-if="mobileOpen" class="md:hidden border-t border-primary-200 bg-primary-100">
       <nav class="mx-auto max-w-7xl space-y-1 px-4 py-4">
         <NuxtLink
           v-for="link in links"
@@ -82,15 +76,15 @@ const mobileOpen = ref(false);
           @click="mobileOpen = false"
           class="block rounded-lg px-4 py-2.5 text-sm font-semibold transition"
           :class="isActive(link.to)
-            ? 'bg-gradient-to-br from-secondary-400 to-secondary-600 text-primary-950 visited:text-primary-950'
-            : 'text-primary-200 visited:text-primary-200 hover:bg-white/10 hover:text-white visited:hover:text-white'"
+            ? 'bg-gradient-to-br from-secondary-500 to-secondary-700 text-white visited:text-white'
+            : 'text-primary-800 visited:text-primary-800 hover:bg-white hover:text-primary-950 visited:hover:text-primary-950'"
         >
           {{ link.label }}
         </NuxtLink>
         <NuxtLink
           :to="`https://wa.me/?text=Assalamualaikum,%20saya%20ingin%20bertanya%20tentang%20paket%20umrah`"
           target="_blank"
-          class="mt-2 block rounded-lg bg-gradient-to-br from-secondary-400 to-secondary-600 px-4 py-2.5 text-center text-sm font-bold text-primary-950"
+          class="mt-2 block rounded-lg bg-gradient-to-br from-secondary-500 to-secondary-700 px-4 py-2.5 text-center text-sm font-bold text-white"
         >
           Pesan Sekarang
         </NuxtLink>

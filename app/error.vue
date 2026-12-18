@@ -12,7 +12,7 @@ useHead({
 </script>
 
 <template>
-  <div class="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-primary-950 py-16">
+  <div class="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-primary-100 py-16">
     <div class="pointer-events-none absolute inset-0">
       <div class="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-secondary-500/10 blur-3xl"></div>
       <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-secondary-400/5 blur-3xl"></div>
@@ -22,13 +22,13 @@ useHead({
     </div>
 
     <div class="relative mx-auto max-w-2xl px-4 text-center sm:px-6">
-      <p class="bg-gradient-to-r from-secondary-400 to-secondary-600 bg-clip-text text-[110px] font-extrabold leading-none text-transparent sm:text-[150px]">
+      <p class="bg-gradient-to-r from-secondary-500 to-secondary-700 bg-clip-text text-[110px] font-extrabold leading-none text-transparent sm:text-[150px]">
         {{ is404 ? "404" : error.statusCode || "500" }}
       </p>
-      <h1 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+      <h1 class="mt-2 text-2xl font-extrabold text-primary-950 sm:text-3xl">
         {{ is404 ? "Halaman Tidak Ditemukan" : "Terjadi Kesalahan" }}
       </h1>
-      <p class="mx-auto mt-3 max-w-md text-slate-400">
+      <p class="mx-auto mt-3 max-w-md text-slate-600">
         <template v-if="is404">
           Kami tidak dapat menemukan halaman yang Anda cari. Silakan kembali ke beranda atau hubungi kami.
         </template>
@@ -45,7 +45,7 @@ useHead({
         </NuxtLink>
         <NuxtLink
           to="/kontak"
-          class="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
+          class="rounded-full border border-primary-400 bg-white/60 px-7 py-3.5 text-sm font-bold text-primary-800 backdrop-blur transition hover:bg-white"
         >
           Hubungi Kami
         </NuxtLink>

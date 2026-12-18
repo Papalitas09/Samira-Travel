@@ -8,20 +8,25 @@
   "email": "info@samiratravel.id",
   "address": "Jl. Contoh Raya No. 123, Kota Jakarta Selatan, DKI Jakarta, Indonesia",
   "operationalHours": "Senin - Sabtu: 08.00 - 20.00 WIB",
+  "gmaps": {
+    "title": "Lokasi Kantor",
+    "embedUrl": "https://www.google.com/maps?q=Jl.%20Contoh%20Raya%20No.%20123%2C%20Kota%20Jakarta%20Selatan%2C%20DKI%20Jakarta%2C%20Indonesia&output=embed",
+    "url": "https://www.google.com/maps?q=Jl.%20Contoh%20Raya%20No.%20123%2C%20Kota%20Jakarta%20Selatan%2C%20DKI%20Jakarta%2C%20Indonesia"
+  },
   "social": {
     "instagram": {
       "label": "Instagram",
-      "url": "https://instagram.com/samiratravel",
-      "handle": "@samiratravel"
+      "url": "https://www.instagram.com/samiratravelinternasional",
+      "handle": "@samiratravelinternasional"
     },
     "tiktok": {
       "label": "TikTok",
-      "url": "https://tiktok.com/@samiratravel",
-      "handle": "@samiratravel"
+      "url": "https://www.tiktok.com/@samiratravelinternasonal",
+      "handle": "@samiratravelinternasional"
     },
     "facebook": {
       "label": "Facebook",
-      "url": "https://facebook.com/samiratravel",
+      "url": "https://web.facebook.com/samiratravel2026",
       "handle": "Samira Travel"
     },
     "youtube": {
@@ -31,7 +36,7 @@
     },
     "whatsapp": {
       "label": "WhatsApp",
-      "url": "https://wa.me/6281234567890",
+      "url": "https://wa.me/+6285811782999",
       "handle": "Admin Samira Travel"
     },
     "email": {

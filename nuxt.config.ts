@@ -51,9 +51,9 @@ export default defineNuxtConfig({
         {
           // Critical CSS: stabilkan struktur inti sebelum bundle style tiba (mengurangi FOUC di dev)
           innerHTML:
-            '#__nuxt{min-height:100vh;background:#fff}html,body{background:#fff;color:#0f172a}' +
-            '.site-header{background:#172554 !important}' +
-            '.site-footer{background:#172554 !important}',
+            '#__nuxt{min-height:100vh;background:#eef4ff}html,body{background:#eef4ff;color:#0f172a}' +
+            '.site-header{background:#e2eeff !important}' +
+            '.site-footer{background:#e2eeff !important}',
         },
       ],
     },
