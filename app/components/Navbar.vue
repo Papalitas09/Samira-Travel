@@ -44,7 +44,7 @@ const mobileOpen = ref(false);
           <NuxtLink
             :to="`https://wa.me/?text=Assalamualaikum,%20saya%20ingin%20bertanya%20tentang%20paket%20umrah`"
             target="_blank"
-            class="ml-3 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:from-secondary-600 hover:to-secondary-800"
+            class="ml-3 rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:from-cta-600 hover:to-cta-800"
           >
             Pesan Sekarang
           </NuxtLink>
@@ -84,7 +84,7 @@ const mobileOpen = ref(false);
         <NuxtLink
           :to="`https://wa.me/?text=Assalamualaikum,%20saya%20ingin%20bertanya%20tentang%20paket%20umrah`"
           target="_blank"
-          class="mt-2 block rounded-lg bg-gradient-to-br from-secondary-500 to-secondary-700 px-4 py-2.5 text-center text-sm font-bold text-white"
+          class="mt-2 block rounded-lg bg-gradient-to-br from-cta-500 to-cta-700 px-4 py-2.5 text-center text-sm font-bold text-white"
         >
           Pesan Sekarang
         </NuxtLink>

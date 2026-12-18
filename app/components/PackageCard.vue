@@ -7,9 +7,13 @@ const props = defineProps<{
     nama: string;
     tipe: string;
     harga: number;
-    durasi: string;
-    maskapai: string;
-    hotel: string;
+    badge?: string;
+    hotel: {
+      nama: string;
+      jarak: string;
+      rating: string;
+      bintang: number;
+    };
     fasilitas: string[];
     unggulan: boolean;
   };
@@ -27,89 +31,187 @@ const formatRupiah = (value: number) =>
     currency: "IDR",
     maximumFractionDigits: 0,
   }).format(value);
+
+const starCount = computed(() => Array.from({ length: props.paket.hotel.bintang }, (_, i) => i));
+
+/**
+ * Warna aksen per tipe paket — menciptakan perbedaan psikologis antar tingkatan.
+ * Majol sengaja dibedakan total (kartu gelap + aksen emas) agar terasa istimewa.
+ */
+const aksen = computed(() => {
+  const map: Record<string, Record<string, string>> = {
+    Safara: {
+      card: "bg-white",
+      ring: "ring-slate-100 hover:ring-sky-200",
+      bar: "bg-sky-500",
+      header: "from-sky-100 to-sky-200/70",
+      eyebrow: "text-sky-600",
+      title: "text-primary-950",
+      panel: "bg-slate-50 ring-slate-100",
+      panelLabel: "text-slate-400",
+      panelText: "text-slate-800",
+      icon: "bg-sky-100 text-sky-700",
+      panelMuted: "text-slate-600",
+      dist: "text-sky-600",
+      divider: "border-slate-200/80",
+      star: "text-sky-400",
+      starMuted: "text-slate-600",
+      benefitLabel: "text-slate-400",
+      benefitText: "text-slate-700",
+      check: "bg-cta-100 text-cta-700",
+    },
+    Sukari: {
+      card: "bg-white",
+      ring: "ring-slate-100 hover:ring-emerald-200",
+      bar: "bg-emerald-500",
+      header: "from-emerald-100 to-emerald-200/70",
+      eyebrow: "text-emerald-600",
+      title: "text-primary-950",
+      panel: "bg-slate-50 ring-slate-100",
+      panelLabel: "text-slate-400",
+      panelText: "text-slate-800",
+      icon: "bg-emerald-100 text-emerald-700",
+      panelMuted: "text-slate-600",
+      dist: "text-emerald-600",
+      divider: "border-slate-200/80",
+      star: "text-emerald-400",
+      starMuted: "text-slate-600",
+      benefitLabel: "text-slate-400",
+      benefitText: "text-slate-700",
+      check: "bg-cta-100 text-cta-700",
+    },
+    Safawi: {
+      card: "bg-white",
+      ring: "ring-slate-100 hover:ring-amber-200",
+      bar: "bg-amber-500",
+      header: "from-amber-100 to-amber-200/70",
+      eyebrow: "text-amber-600",
+      title: "text-primary-950",
+      panel: "bg-slate-50 ring-slate-100",
+      panelLabel: "text-slate-400",
+      panelText: "text-slate-800",
+      icon: "bg-amber-100 text-amber-700",
+      panelMuted: "text-slate-600",
+      dist: "text-amber-600",
+      divider: "border-slate-200/80",
+      star: "text-amber-400",
+      starMuted: "text-slate-600",
+      benefitLabel: "text-slate-400",
+      benefitText: "text-slate-700",
+      check: "bg-cta-100 text-cta-700",
+    },
+    Majol: {
+      card: "bg-gradient-to-b from-[#0a1e4e] via-[#0d2759] to-[#103065]",
+      ring: "ring-[#1b3a7a]/60 hover:ring-blue-500",
+      bar: "bg-gradient-to-r from-amber-400 to-yellow-500",
+      header: "from-[#0a1e4e] via-[#0d2759] to-[#0a1e4e]",
+      eyebrow: "text-amber-300",
+      title: "text-white",
+      panel: "bg-white/10 ring-white/10",
+      panelLabel: "text-blue-300",
+      panelText: "text-blue-50",
+      icon: "bg-amber-400/20 text-amber-300",
+      panelMuted: "text-blue-200",
+      dist: "text-amber-300",
+      divider: "border-white/15",
+      star: "text-amber-400",
+      starMuted: "text-blue-200",
+      benefitLabel: "text-blue-300",
+      benefitText: "text-blue-100",
+      check: "bg-amber-400/20 text-amber-300",
+    },
+  };
+  return map[props.paket.tipe] ?? map.Safara;
+});
 </script>
 
 <template>
-  <div
-    class="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100 transition hover:shadow-xl hover:-translate-y-1"
+  <article
+    class="group relative flex flex-col overflow-hidden rounded-3xl shadow-sm ring-1 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5"
+    :class="[aksen.card, aksen.ring]"
   >
-    <!-- Badge unggulan -->
-    <div v-if="paket.unggulan" class="absolute right-2 top-2 z-10 sm:right-4 sm:top-4">
-      <span class="rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-2.5 py-1 text-[10px] font-bold text-white shadow sm:px-3 sm:text-xs">
-        ⭐ Unggulan
+    <!-- Garis aksen atas: penanda warna tingkatan -->
+    <div class="h-1.5 w-full" :class="aksen.bar"></div>
+
+    <!-- ===== Header: Nama Paket ===== -->
+    <div class="relative bg-gradient-to-br px-6 pb-5 pt-5" :class="aksen.header">
+      <span
+        v-if="paket.badge"
+        class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-blue-950 shadow-sm"
+      >
+        <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l2.9 6.26L21.5 9.27l-5 4.87 1.18 6.88L12 17.77l-5.68 3.25L7.5 14.14l-5-4.87 6.6-.99L12 2z" />
+        </svg>
+        {{ paket.badge }}
       </span>
+      <p class="text-xs font-bold uppercase tracking-widest" :class="aksen.eyebrow">{{ paket.tipe }}</p>
+      <h3 class="mt-1.5 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl" :class="aksen.title">
+        {{ paket.nama }}
+      </h3>
     </div>
 
-    <!-- Header kartu -->
-    <div class="bg-gradient-to-br from-primary-100 to-primary-200 p-6 text-primary-950">
-      <div class="flex items-start justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-secondary-600">{{ paket.tipe }}</p>
-          <h3 class="mt-1 text-xl font-extrabold">{{ paket.nama }}</h3>
-        </div>
-        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-secondary-500/15 text-xl ring-1 ring-secondary-500/40">
-          🕋
-        </span>
-      </div>
-      <div class="mt-4 flex items-end justify-between">
-        <div>
-          <p class="text-xs text-slate-500">Harga mulai dari</p>
-          <p class="mt-0.5 text-2xl font-extrabold text-secondary-600">{{ formatRupiah(paket.harga) }}</p>
-        </div>
-        <div class="text-right text-xs text-slate-500">
-          <p class="flex items-center gap-1">
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            {{ paket.durasi }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Body -->
+    <!-- ===== Body ===== -->
     <div class="flex flex-1 flex-col p-6">
-      <div class="space-y-2 text-sm text-slate-600">
-        <p class="flex items-center gap-2.5">
-          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+      <!-- Hotel -->
+      <div class="rounded-2xl p-4 ring-1" :class="aksen.panel">
+        <p class="text-[11px] font-bold uppercase tracking-wide" :class="aksen.panelLabel">Hotel di Makkah</p>
+
+        <p class="mt-2.5 flex items-start gap-2.5 text-[15px] font-bold leading-snug" :class="aksen.panelText">
+          <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors" :class="aksen.icon">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V7a2 2 0 012-2h8a2 2 0 012 2v14M4 21h16M18 21V9a2 2 0 00-2-2h-4M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M9 13h6M9 17h6" />
             </svg>
           </span>
-          <span>{{ paket.maskapai }}</span>
+          {{ paket.hotel.nama }}
         </p>
-        <p class="flex items-center gap-2.5">
-          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+
+        <p class="mt-3 flex items-center gap-1.5 text-sm" :class="aksen.panelMuted">
+          <svg class="h-4 w-4 shrink-0" :class="aksen.dist" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 5a2 2 0 10-4 0 2 2 0 004 0zM15 11l-3.5 2.5L13 21h2.5l-1-4.5L18 15l-1.5-4.5L15 11zM9 8l-2 3 3 3" />
+          </svg>
+          {{ paket.hotel.jarak }}
+        </p>
+
+        <!-- Rating bintang -->
+        <div class="mt-3.5 flex items-center gap-2 border-t pt-3.5" :class="aksen.divider">
+          <div class="flex items-center gap-0.5">
+            <svg v-for="s in starCount" :key="s" class="h-4 w-4" :class="aksen.star" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l2.9 6.26L21.5 9.27l-5 4.87 1.18 6.88L12 17.77l-5.68 3.25L7.5 14.14l-5-4.87 6.6-.99L12 2z" />
             </svg>
-          </span>
-          <span>{{ paket.hotel }}</span>
-        </p>
+          </div>
+          <span class="text-xs font-semibold" :class="aksen.starMuted">Hotel Bintang {{ paket.hotel.bintang }}</span>
+        </div>
       </div>
 
-      <div class="mt-5 border-t border-dashed border-slate-200 pt-5">
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Fasilitas</p>
-        <ul class="mt-3 grid grid-cols-1 gap-2 text-sm text-slate-700">
-          <li v-for="f in paket.fasilitas" :key="f" class="flex items-center gap-2.5">
-            <svg class="h-4 w-4 shrink-0 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            {{ f }}
+      <!-- Benefit / Fasilitas -->
+      <div class="mt-6 flex-1">
+        <p class="text-[11px] font-bold uppercase tracking-wide" :class="aksen.benefitLabel">Benefit yang Didapat</p>
+        <ul class="mt-3 space-y-2.5 text-sm" :class="aksen.benefitText">
+          <li v-for="f in paket.fasilitas" :key="f" class="flex items-start gap-2.5">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full" :class="aksen.check">
+              <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="leading-snug">{{ f }}</span>
           </li>
         </ul>
       </div>
 
-      <div class="mt-6 flex-1 flex items-end">
+      <!-- Tombol WhatsApp -->
+      <div class="mt-auto pt-6">
         <a
           :href="`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Assalamualaikum, saya tertarik dengan ' + paket.nama + ' (Rp ' + formatRupiah(paket.harga) + '). Mohon info lebih lanjut.')}`"
           target="_blank"
-          class="w-full rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-5 py-3 text-center text-sm font-bold text-white transition hover:from-secondary-600 hover:to-secondary-800"
+          class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:from-cta-600 hover:to-cta-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2"
           @click="handleOrderClick"
         >
+          <svg class="h-4.5 w-4.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.18c-.25.7-1.46 1.34-2.01 1.4-.55.06-1.03.29-3.46-.72-2.93-1.22-4.79-4.4-4.94-4.6-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.6.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.38-.24.64-.15.26.1 1.65.78 1.93.92.28.15.47.22.54.34.07.12.07.69-.18 1.39z" />
+          </svg>
           Pesan Paket Ini
         </a>
       </div>
     </div>
-  </div>
+  </article>
 </template>

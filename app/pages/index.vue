@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import site from "../data/site.json";
 import packagesData from "../data/packages.json";
+import schedulesData from "../data/schedules.json";
 
-const paketUnggulan = packagesData.slice(0, 3);
+const paketUnggulan = packagesData.slice(0, 4);
 
 const galeriPreview = [
   "/images/placeholder-umrah.svg",
@@ -170,9 +171,34 @@ useHead({
           </NuxtLink>
         </div>
 
-        <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-8">
           <PackageCard v-for="p in paketUnggulan" :key="p.id" :paket="p" />
         </div>
+      </div>
+    </section>
+
+    <!-- ===== JADWAL & BIAYA KEBERANGKATAN ===== -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Jadwal &amp; Biaya</span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Jadwal Keberangkatan
+          </h2>
+          <p class="mt-3 max-w-xl text-slate-600">
+            Harga mulai setiap jadwal dapat berubah mengikuti situasi &amp; kondisi, terutama kurs rupiah.
+          </p>
+        </div>
+        <NuxtLink
+          to="/paket-umrah"
+          class="shrink-0 rounded-full border border-secondary-600 px-6 py-3 text-sm font-bold text-secondary-700 transition hover:bg-gradient-to-br hover:from-secondary-500 hover:to-secondary-700 hover:text-white"
+        >
+          Lihat Semua Jadwal
+        </NuxtLink>
+      </div>
+
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+        <CostCard v-for="jadwal in schedulesData" :key="jadwal.id" :jadwal="jadwal" />
       </div>
     </section>
 
@@ -229,7 +255,7 @@ useHead({
             <a
               :href="`https://wa.me/${site.whatsapp}?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20umrah`"
               target="_blank"
-              class="rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-7 py-3.5 text-sm font-bold text-white transition hover:from-secondary-600 hover:to-secondary-800"
+              class="rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-7 py-3.5 text-sm font-bold text-white transition hover:from-cta-600 hover:to-cta-800"
             >
               WhatsApp Kami
             </a>

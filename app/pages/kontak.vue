@@ -66,9 +66,10 @@ useHead({
               <label class="mb-1.5 block text-sm font-semibold text-slate-700">Paket yang Diminati</label>
               <select class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100">
                 <option value="">-- Pilih Paket --</option>
-                <option>Paket Umrah Hemat</option>
-                <option>Paket Umrah Standar</option>
-                <option>Paket Umrah Deluxe VIP</option>
+                <option>Paket Umrah Safara</option>
+                <option>Paket Umrah Sukari</option>
+                <option>Paket Umrah Safawi</option>
+                <option>Paket Umrah Majol</option>
                 <option>Undefined / Konsultasi</option>
               </select>
             </div>

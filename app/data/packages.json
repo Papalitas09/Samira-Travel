@@ -1,12 +1,15 @@
 [
   {
-    "id": "ekonomi-9",
-    "nama": "Paket Umrah Hemat",
-    "tipe": "Ekonomi",
+    "id": "safara-9",
+    "nama": "Paket Umrah Safara",
+    "tipe": "Safara",
     "harga": 32500000,
-    "durasi": "9 Hari · 8 Malam",
-    "maskapai": "Saudi Airlines / Lion Air",
-    "hotel": "Madinah & Makkah ±300m dari Masjid",
+    "hotel": {
+      "nama": "Al Eman Grand Makkah",
+      "jarak": "±300m dari Masjidil Haram",
+      "rating": "Safara",
+      "bintang": 3
+    },
     "fasilitas": [
       "Visa Umrah",
       "Tiket pesawat pulang-pergi",
@@ -18,13 +21,16 @@
     "unggulan": false
   },
   {
-    "id": "standar-12",
-    "nama": "Paket Umrah Standar",
-    "tipe": "Standar",
+    "id": "sukari-12",
+    "nama": "Paket Umrah Sukari",
+    "tipe": "Sukari",
     "harga": 39500000,
-    "durasi": "12 Hari · 11 Malam",
-    "maskapai": "Saudi Airlines",
-    "hotel": "Madinah & Makkah ±150m dari Masjid",
+    "hotel": {
+      "nama": "Swissôtel Al Maqam Makkah",
+      "jarak": "±150m dari Masjidil Haram",
+      "rating": "Sukari",
+      "bintang": 4
+    },
     "fasilitas": [
       "Visa Umrah",
       "Tiket pesawat pulang-pergi",
@@ -38,13 +44,40 @@
     "unggulan": true
   },
   {
-    "id": "deluxe-15",
-    "nama": "Paket Umrah Deluxe VIP",
-    "tipe": "Deluxe",
+    "id": "safawi-14",
+    "nama": "Paket Umrah Safawi",
+    "tipe": "Safawi",
+    "harga": 47500000,
+    "hotel": {
+      "nama": "Jabal Omar Hyatt Regency Makkah",
+      "jarak": "±100m dari Masjidil Haram",
+      "rating": "Safawi",
+      "bintang": 4
+    },
+    "fasilitas": [
+      "Visa Umrah",
+      "Tiket pesawat pulang-pergi",
+      "Transportasi private",
+      "Makan buffet 3x sehari",
+      "Bimbingan ibadah (Muthawif)",
+      "Air Zamzam 5 liter",
+      "Tour Ziarah",
+      "Asuransi perjalanan"
+    ],
+    "unggulan": false
+  },
+  {
+    "id": "majol-15",
+    "nama": "Paket Umrah Majol",
+    "tipe": "Majol",
     "harga": 56500000,
-    "durasi": "15 Hari · 14 Malam",
-    "maskapai": "Gulf Air / Emirates",
-    "hotel": "Madinah & Makkah ±50m dari Masjid (Hotel bintang 5)",
+    "badge": "Premium",
+    "hotel": {
+      "nama": "Fairmont Makkah Clock Royal Tower",
+      "jarak": "±50m dari Masjidil Haram",
+      "rating": "Majol",
+      "bintang": 5
+    },
     "fasilitas": [
       "Visa Umrah",
       "Tiket pesawat pulang-pergi",
