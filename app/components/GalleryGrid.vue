@@ -2,6 +2,8 @@
 defineProps<{
   foto: string[];
 }>();
+
+const { openZoom } = useImageZoom();
 </script>
 
 <template>
@@ -9,7 +11,8 @@ defineProps<{
     <div
       v-for="(f, i) in foto"
       :key="f"
-      class="group relative aspect-square overflow-hidden rounded-xl"
+      class="group relative aspect-square cursor-pointer overflow-hidden rounded-xl"
+      @click="openZoom(f, `Galeri Samira Travel ${i + 1}`)"
     >
       <img
         :src="f"

@@ -5,6 +5,8 @@ import schedulesData from "../data/schedules.json";
 
 const paketUnggulan = packagesData.slice(0, 4);
 
+const { openZoom } = useImageZoom();
+
 const galeriPreview = [
   "/images/placeholder-umrah.svg",
   "/images/placeholder-umrah.svg",
@@ -93,7 +95,8 @@ useHead({
           <img
             src="/images/placeholder-umrah.svg"
             alt="Samira Travel"
-            class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+            class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
+            @click="openZoom('/images/placeholder-umrah.svg', 'Samira Travel')"
           />
           <div class="absolute -bottom-6 -right-4 rounded-2xl bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-4 text-white shadow-lg sm:-right-6">
             <p class="text-3xl font-extrabold">5.000+</p>

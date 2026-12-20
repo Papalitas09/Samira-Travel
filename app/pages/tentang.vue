@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import site from "../data/site.json";
 
+const { openZoom } = useImageZoom();
+
 const openIndex = ref<number | null>(0);
 
 useHead({
@@ -53,9 +55,10 @@ const faqs = [
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <img
-          src="/images/placeholder-umrah.svg"
+          src="/images/SamiraTravelBersama.webp"
           alt="Tentang Samira Travel"
-          class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl lg:order-2"
+          class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl lg:order-2"
+          @click="openZoom('/images/SamiraTravelBersama.webp', 'Tentang Samira Travel')"
         />
         <div class="lg:order-1">
           <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Siapa Kami</span>
@@ -63,12 +66,10 @@ const faqs = [
             {{ site.name }}
           </h2>
           <p class="mt-5 leading-relaxed text-slate-600">
-            {{ site.description }} Sejak berdiri, kami telah memberangkatkan ribuan jamaah ke tanah suci dengan
-            pelayanan yang jujur, transparan, dan penuh tanggung jawab.
+            {{ site.description }}  
           </p>
           <p class="mt-4 leading-relaxed text-slate-600">
-            Kami percaya bahwa ibadah Umrah adalah perjalanan suci yang harus dipersiapkan dengan baik.
-            Karena itu, kami hadir sebagai mitra terpercaya sejak perencanaan hingga kembali ke tanah air.
+            Kami memahami bahwa perjalanan umrah bukan sekadar perjalanan fisik, melainkan perjalanan spiritual yang sangat dinantikan. Oleh karena itu, setiap detail perjalanan mulai dari bimbingan manasik, pemilihan akomodasi, hingga pendampingan di Tanah Suci kami rancang dengan penuh perhatian agar Anda dapat fokus sepenuhnya pada kekhusyukan ibadah.
           </p>
         </div>
       </div>
@@ -79,22 +80,19 @@ const faqs = [
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-2">
           <img
-            src="/images/placeholder-umrah.svg"
+            src="/images/CEO.png"
             alt="Perjalanan Samira Travel"
-            class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+            class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
+            @click="openZoom('/images/CEO.png', 'Perjalanan Samira Travel')"
           />
           <div>
             <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Sejarah Kami</span>
             <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Perjalanan Samira Travel</h2>
             <p class="mt-5 leading-relaxed text-slate-600">
-              Berawal dari niat tulus untuk melayani, Samira Travel lahir dari keprihatinan atas banyaknya
-              jamaah yang kebingungan dan kurang nyaman dalam mengurus perjalanan ibadah. Kami memulai dengan
-              melayani keluarga dan kerabat terdekat dengan sepenuh hati, menjaga kepercayaan sejak perjalanan pertama.
+             Samira Travel didirikan oleh H. Fauzi Wahyu Muntoro dengan sebuah visi sederhana namun mendalam: memberikan kemudahan bagi masyarakat Muslim agar bisa berangkat ke Tanah Suci tanpa terbebani kendala teknis maupun finansial.
             </p>
             <p class="mt-4 leading-relaxed text-slate-600">
-              Dengan reputasi yang terus terjaga, jangkauan kami meluas ke berbagai daerah. Kini Samira Travel telah
-              memberangkatkan ribuan jamaah ke Tanah Suci, berizin resmi Kemenag, dan terus berinovasi agar setiap
-              jamaah merasakan kekhusyukan ibadah dengan aman, nyaman, dan tenang.
+              Berawal dari langkah kecil pada tahun 2016, Samira Travel terus tumbuh dan berkembang berkat kepercayaan dari para jemaah. Melalui berbagai inovasi layanan seperti sistem pembiayaan yang memudahkan dan pelayanan yang mengutamakan kenyamanan. Samira Travel berhasil memberangkatkan ribuan jemaah umrah dari berbagai penjuru Indonesia.
             </p>
           </div>
         </div>

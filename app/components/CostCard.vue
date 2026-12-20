@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import site from "../data/site.json";
 
+const { openZoom } = useImageZoom();
+
 const props = defineProps<{
   jadwal: {
     id: string;
@@ -41,7 +43,7 @@ const formatTanggal = (iso: string) =>
     class="group flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5"
   >
     <!-- ===== Poster ===== -->
-    <div class="relative aspect-[4/5] overflow-hidden sm:aspect-[3/4]">
+    <div class="relative aspect-[4/5] cursor-pointer overflow-hidden sm:aspect-[3/4]" @click="openZoom(jadwal.poster, jadwal.judul)">
       <img
         :src="jadwal.poster"
         :alt="jadwal.judul"

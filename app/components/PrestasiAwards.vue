@@ -1,8 +1,10 @@
 <script setup lang="ts">
+const { openZoom } = useImageZoom();
+
 const photos = [
-  { src: "/images/placeholder-umrah.svg", alt: "Momen penghargaan Samira Travel", label: "Piala &amp; Penghargaan" },
-  { src: "/images/placeholder-umrah.svg", alt: "Keberangkatan jemaah Samira Travel", label: "Keberangkatan Jemaah" },
-  { src: "/images/placeholder-umrah.svg", alt: "Milad Samira Travel", label: "Milad Samira Travel" },
+  { src: "images/rekormuripandemi.jpeg", alt: "Rekor MURI Jamaah Terbanyak", label: "Rekor MURI Jamaah Terbanyak" },
+  { src: "images/World Record.webp", alt: "Keberangkatan jemaah Samira Travel", label: "World Record Guinness " },
+  { src: "/images/RekorMuri2.webp", alt: "Rekor Muri ", label: "Rekor Muri Pembacaan Lafal Talbiyah Masal" },
 ];
 
 const carouselRef = ref<HTMLElement | null>(null);
@@ -53,15 +55,15 @@ const awards = [
     date: "20 Januari 2026",
   },
   {
-    title: "Anugerah Perjalanan Suci Indonesia / APSI — Jamaah Umroh Terbanyak &amp; Kinerja Operasional Terbaik",
+    title: "Anugerah Perjalanan Suci Indonesia / APSI — Jamaah Umroh Terbanyak & Kinerja Operasional Terbaik",
     date: "September 2026",
   },
   {
-    title: "Anugerah Damai Indonesiaku (tvOne &amp; Crown Boarding School) — Kontribusi pendidikan, beasiswa &amp; kewirausahaan",
+    title: "Anugerah Damai Indonesiaku (tvOne & Crown Boarding School) — Kontribusi pendidikan, beasiswa & kewirausahaan",
     date: "9 Desember 2026",
   },
   {
-    title: "Islamic Philanthropy Award — Pemberdayaan masyarakat sektor pendidikan &amp; kewirausahaan",
+    title: "Islamic Philanthropy Award — Pemberdayaan masyarakat sektor pendidikan & kewirausahaan",
     date: "Desember 2026",
   },
 ];
@@ -91,7 +93,8 @@ const awards = [
         <div
           v-for="(foto, index) in photos"
           :key="index"
-          class="group relative aspect-[4/3] w-[85%] shrink-0 snap-center overflow-hidden rounded-3xl shadow-sm ring-1 ring-slate-100 sm:w-auto"
+          class="group relative aspect-[4/3] w-[85%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-3xl shadow-sm ring-1 ring-slate-100 sm:w-auto"
+          @click="openZoom(foto.src, foto.alt)"
         >
           <img
             :src="foto.src"
