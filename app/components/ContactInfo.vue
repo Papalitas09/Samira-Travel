@@ -134,39 +134,28 @@ const contactCards = [
     </div>
 
     <!-- Info detail -->
-    <div class="mt-8 grid gap-5 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-200 p-6 text-slate-700 ring-1 ring-primary-200 sm:grid-cols-3">
+    <div class="mt-8 grid gap-5 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-200 p-6 text-slate-700 ring-1 ring-primary-200 sm:grid-cols-2">
       <div class="flex items-start gap-3">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-secondary-600 ring-1 ring-primary-300">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-secondary-600 ring-1 ring-primary-300">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </span>
-        <div>
+        <div class="min-w-0 flex-1">
           <p class="font-semibold text-primary-950">Alamat</p>
           <p class="mt-1 text-sm text-slate-600">{{ site.address }}</p>
         </div>
       </div>
       <div class="flex items-start gap-3">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-secondary-600 ring-1 ring-primary-300">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-secondary-600 ring-1 ring-primary-300">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </span>
-        <div>
+        <div class="min-w-0 flex-1">
           <p class="font-semibold text-primary-950">Jam Operasional</p>
           <p class="mt-1 text-sm text-slate-600">{{ site.operationalHours }}</p>
-        </div>
-      </div>
-      <div class="flex items-start gap-3">
-        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-secondary-600 ring-1 ring-primary-300">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-        </span>
-        <div>
-          <p class="font-semibold text-primary-950">Email</p>
-          <p class="mt-1 text-sm text-slate-600">{{ site.email }}</p>
         </div>
       </div>
     </div>

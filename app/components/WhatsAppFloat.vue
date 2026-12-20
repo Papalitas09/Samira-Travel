@@ -7,7 +7,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 const { trackEvent } = useAnalytics();
 
 function handleClick() {
-  trackEvent("click_whatsapp_float", { media: "whatsapp" });
+  trackEvent("whatsapp_click", { media: "whatsapp" });
 }
 </script>
 

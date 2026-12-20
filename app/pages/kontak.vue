@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import site from "../data/site.json";
 
+const { trackEvent } = useAnalytics();
+
 useHead({
   title: "Kontak — Samira Travel",
   meta: [
@@ -11,6 +13,29 @@ useHead({
     { property: "og:title", content: "Kontak — Samira Travel" },
   ],
 });
+
+// Data form konsultasi
+const nama = ref("");
+const wa = ref("");
+const paket = ref("");
+const pesan = ref("");
+
+function kirimWA() {
+  trackEvent("whatsapp_click");
+
+  // Baca nilai field langsung saat tombol diklik, agar selalu terbaru
+  const message = [
+    "Assalamualaikum, saya ingin konsultasi umrah.",
+    "",
+    `Nama Lengkap: ${nama.value.trim() || "-"}`,
+    `Nomor WhatsApp: ${wa.value.trim() || "-"}`,
+    `Paket yang Diminati: ${paket.value || "-"}`,
+    `Pesan: ${pesan.value.trim() || "-"}`,
+  ].join("\n");
+
+  const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
 </script>
 
 <template>
@@ -49,6 +74,7 @@ useHead({
             <div>
               <label class="mb-1.5 block text-sm font-semibold text-slate-700">Nama Lengkap</label>
               <input
+                v-model="nama"
                 type="text"
                 placeholder="Nama Anda"
                 class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
@@ -57,6 +83,7 @@ useHead({
             <div>
               <label class="mb-1.5 block text-sm font-semibold text-slate-700">Nomor WhatsApp</label>
               <input
+                v-model="wa"
                 type="tel"
                 placeholder="08xxxxxxxxxx"
                 class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
@@ -64,7 +91,10 @@ useHead({
             </div>
             <div>
               <label class="mb-1.5 block text-sm font-semibold text-slate-700">Paket yang Diminati</label>
-              <select class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100">
+              <select
+                v-model="paket"
+                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+              >
                 <option value="">-- Pilih Paket --</option>
                 <option>Paket Umrah Safara</option>
                 <option>Paket Umrah Sukari</option>
@@ -76,18 +106,19 @@ useHead({
             <div>
               <label class="mb-1.5 block text-sm font-semibold text-slate-700">Pesan</label>
               <textarea
+                v-model="pesan"
                 rows="3"
                 placeholder="Tuliskan pertanyaan Anda..."
                 class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
               ></textarea>
             </div>
-            <a
-              :href="`https://wa.me/${site.whatsapp}?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20umrah`"
-              target="_blank"
-              class="block w-full rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-5 py-3.5 text-sm font-bold text-white text-center transition hover:from-secondary-600 hover:to-secondary-800"
+            <button
+              type="button"
+              @click="kirimWA"
+              class="block w-full rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-3.5 text-sm font-bold text-white text-center transition hover:from-cta-600 hover:to-cta-800"
             >
               Kirim via WhatsApp
-            </a>
+            </button>
           </form>
         </div>
       </div>

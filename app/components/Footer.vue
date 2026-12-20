@@ -32,7 +32,7 @@ const socials = [
         <!-- Brand -->
         <div class="md:col-span-2">
           <NuxtLink to="/" class="inline-flex">
-            <img src="assets/images/logo.webp" alt="Logo" class="h-10 w-auto" />
+            <img src="/images/logo.webp" alt="Logo Samira Travel" class="h-8 w-auto sm:h-9 md:h-10 lg:h-11" />
           </NuxtLink>
           <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-500">
             {{ site.description }}

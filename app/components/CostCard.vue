@@ -20,7 +20,7 @@ const props = defineProps<{
 const { trackEvent } = useAnalytics();
 
 function handleDaftarClick() {
-  trackEvent("click_whatsapp_schedule", { schedule_title: props.jadwal.judul });
+  trackEvent("whatsapp_click", { schedule_title: props.jadwal.judul });
 }
 
 const formatRupiah = (value: number) =>

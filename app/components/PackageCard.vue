@@ -22,7 +22,7 @@ const props = defineProps<{
 const { trackEvent } = useAnalytics();
 
 function handleOrderClick() {
-  trackEvent("click_whatsapp_package", { package_name: props.paket.nama });
+  trackEvent("whatsapp_click", { package_name: props.paket.nama });
 }
 
 const formatRupiah = (value: number) =>
