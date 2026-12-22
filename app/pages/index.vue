@@ -5,6 +5,8 @@ import schedulesData from "../data/schedules.json";
 
 const paketUnggulan = packagesData.slice(0, 4);
 
+const jadwalPreview = schedulesData.slice(0, 4);
+
 const { openZoom } = useImageZoom();
 
 const galeriPreview = [
@@ -12,7 +14,20 @@ const galeriPreview = [
   "/images/placeholder-umrah.svg",
   "/images/placeholder-umrah.svg",
   "/images/placeholder-umrah.svg",
-].slice(0, 4);
+  "/images/placeholder-umrah.svg",
+  "/images/placeholder-umrah.svg",
+  "/images/placeholder-umrah.svg",
+  "/images/placeholder-umrah.svg",
+].slice(0, 6);
+
+const videoTestimoni = [
+  { id: "8j8xMq1B8W", judul: "Testimoni Jamaah — Pelayanan Terbaik" },
+  { id: "Qk5DktFFIOE", judul: "Testimoni Jamaah — Kesan Beribadah" },
+  { id: "M7lc1UVf-VE", judul: "Testimoni Jamaah — Keluarga Berangkat Bersama" },
+  { id: "dQw4w9WgXcQ", judul: "Testimoni Jamaah — Perjalanan Pertama" },
+  { id: "tgbNymZ7vqY", judul: "Testimoni Jamaah — Momen Berharga" },
+  { id: "CKX8y9ZkYQM", judul: "Testimoni Jamaah — Kebersamaan Keluarga" },
+];
 
 useHead({
   title: "Beranda — Samira Travel",
@@ -153,6 +168,9 @@ useHead({
     <!-- ===== PENGHARGAAN & REKOR ===== -->
     <PrestasiAwards />
 
+    <!-- ===== LEGALITAS & IZIN RESMI ===== -->
+    <LegalitasPPIU />
+
     <!-- ===== PAKET UNGGULAN ===== -->
     <section class="bg-primary-100/60 py-16 lg:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -200,8 +218,26 @@ useHead({
         </NuxtLink>
       </div>
 
-      <div class="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-        <CostCard v-for="jadwal in schedulesData" :key="jadwal.id" :jadwal="jadwal" />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+        <CostCard v-for="jadwal in jadwalPreview" :key="jadwal.id" :jadwal="jadwal" />
+      </div>
+    </section>
+
+    <!-- ===== VIDEO TESTIMONI ===== -->
+    <section class="bg-gradient-to-br from-white to-primary-100 py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Video Testimoni</span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Testimoni Jamaah
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-slate-600">
+            Kesan dan cerita dari jamaah yang telah berangkat bersama Samira Travel.
+          </p>
+        </div>
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+          <VideoEmbed v-for="v in videoTestimoni" :key="v.id" :video-id="v.id" :judul="v.judul" />
+        </div>
       </div>
     </section>
 
@@ -218,28 +254,32 @@ useHead({
           Lihat Semua
         </NuxtLink>
       </div>
-      <div class="mt-10">
-        <GalleryGrid :foto="galeriPreview" />
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          v-for="(f, i) in galeriPreview"
+          :key="f"
+          class="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-3xl shadow-sm ring-1 ring-slate-100"
+          @click="openZoom(f, `Galeri Samira Travel ${i + 1}`)"
+        >
+          <img
+            :src="f"
+            :alt="`Galeri Samira Travel ${i + 1}`"
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-4">
+            <span class="text-sm font-bold text-white">🕋 Umrah</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== VIDEO ===== -->
-    <section class="bg-gradient-to-br from-white to-primary-100 py-16 lg:py-20">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div class="text-center">
-          <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Video</span>
-          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            Saksikan Perjalanan Kami
-          </h2>
-          <p class="mx-auto mt-3 max-w-2xl text-slate-600">
-            Kenali Samira Travel lebih dekat melalui video profil kami.
-          </p>
-        </div>
-        <div class="mt-10">
-          <VideoEmbed video-id="ScMzIyxiL8M" judul="Profil Samira Travel" />
-        </div>
-      </div>
-    </section>
+    <!-- ===== GERAKAN 5 PASTI UMRAH ===== -->
+    <!-- <LimaPastiUmrah /> -->
+
+    <!-- ===== FAQ ===== -->
+    <FaqSection />
 
     <!-- ===== CTA KONTAK ===== -->
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">

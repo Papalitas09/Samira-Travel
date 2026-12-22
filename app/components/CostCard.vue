@@ -62,9 +62,9 @@ const formatTanggal = (iso: string) =>
     </div>
 
     <!-- ===== Body ===== -->
-    <div class="flex flex-1 flex-col p-5">
+    <div class="flex flex-1 flex-col p-4">
       <!-- Title -->
-      <h3 class="text-base font-extrabold leading-snug tracking-tight text-slate-900 sm:text-lg">
+      <h3 class="text-base font-extrabold leading-snug tracking-tight text-slate-900">
         {{ jadwal.judul }}
       </h3>
 
@@ -117,17 +117,17 @@ const formatTanggal = (iso: string) =>
       </div>
 
       <!-- Harga mulai -->
-      <div class="mt-5 rounded-2xl bg-primary-100/50 px-4 py-3 ring-1 ring-primary-100">
+      <div class="mt-4 rounded-xl bg-primary-100/50 px-3.5 py-2.5 ring-1 ring-primary-100">
         <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Harga Mulai</p>
-        <p class="mt-0.5 break-words text-lg font-extrabold tracking-tight text-secondary-700 sm:text-xl">{{ formatRupiah(jadwal.hargaMulai) }}</p>
+        <p class="mt-0.5 break-words text-base font-extrabold tracking-tight text-secondary-700">{{ formatRupiah(jadwal.hargaMulai) }}</p>
       </div>
 
       <!-- Tombol Daftar -->
-      <div class="mt-auto pt-5">
+      <div class="mt-auto pt-4">
         <a
           :href="`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Assalamualaikum, saya ingin mendaftar jadwal ' + jadwal.judul + ' (' + formatRupiah(jadwal.hargaMulai) + '). Mohon info lebih lanjut.')}`"
           target="_blank"
-          class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:from-cta-600 hover:to-cta-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2"
+          class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:from-cta-600 hover:to-cta-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2"
           @click="handleDaftarClick"
         >
           <svg class="h-4.5 w-4.5" fill="currentColor" viewBox="0 0 24 24">

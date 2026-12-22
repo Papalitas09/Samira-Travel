@@ -8,7 +8,7 @@ useHead({
   meta: [
     {
       name: "description",
-      content: "Hubungi Samira Travel melalui WhatsApp, email, Instagram, TikTok, Facebook, dan YouTube. Kami siap melayani pendaftaran Umrah Anda.",
+      content: "Hubungi Samira Travel melalui WhatsApp, Instagram, TikTok, Facebook, dan YouTube. Kami siap melayani pendaftaran Umrah Anda.",
     },
     { property: "og:title", content: "Kontak — Samira Travel" },
   ],
@@ -43,6 +43,18 @@ function kirimWA() {
     <!-- Page header -->
     <section class="bg-primary-100 py-16 text-primary-950">
       <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <nav class="mb-4 flex items-center justify-center gap-1.5 text-sm text-primary-700" aria-label="Breadcrumb">
+          <NuxtLink to="/" class="inline-flex items-center gap-1 font-semibold transition hover:text-secondary-700">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10" />
+            </svg>
+            Beranda
+          </NuxtLink>
+          <svg class="h-3.5 w-3.5 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span class="font-bold text-secondary-700" aria-current="page">Kontak Kami</span>
+        </nav>
         <h1 class="text-4xl font-extrabold sm:text-5xl">Kontak Kami</h1>
         <p class="mx-auto mt-4 max-w-2xl text-slate-600">
           Hubungi kami melalui berbagai platform yang tersedia. Kami siap melayani Anda.
@@ -64,62 +76,99 @@ function kirimWA() {
           </div>
         </div>
 
-        <!-- Form konsultasi -->
-        <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100">
-          <h3 class="text-xl font-extrabold text-slate-900">Formulir Konsultasi</h3>
-          <p class="mt-2 text-sm text-slate-500">
-            Isi data Anda, tim kami akan menghubungi Anda melalui WhatsApp.
-          </p>
-          <form class="mt-6 space-y-4">
-            <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Nama Lengkap</label>
-              <input
-                v-model="nama"
-                type="text"
-                placeholder="Nama Anda"
-                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
-              />
-            </div>
-            <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Nomor WhatsApp</label>
-              <input
-                v-model="wa"
-                type="tel"
-                placeholder="08xxxxxxxxxx"
-                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
-              />
-            </div>
-            <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Paket yang Diminati</label>
-              <select
-                v-model="paket"
-                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+        <!-- Kolom kanan: form + Google Maps -->
+        <div class="flex flex-col gap-6">
+          <!-- Form konsultasi -->
+          <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100">
+            <h3 class="text-xl font-extrabold text-slate-900">Formulir Konsultasi</h3>
+            <p class="mt-2 text-sm text-slate-500">
+              Isi data Anda, tim kami akan menghubungi Anda melalui WhatsApp.
+            </p>
+            <form class="mt-6 space-y-4">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700">Nama Lengkap</label>
+                <input
+                  v-model="nama"
+                  type="text"
+                  placeholder="Nama Anda"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+                />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700">Nomor WhatsApp</label>
+                <input
+                  v-model="wa"
+                  type="tel"
+                  placeholder="08xxxxxxxxxx"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+                />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700">Paket yang Diminati</label>
+                <select
+                  v-model="paket"
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+                >
+                  <option value="">-- Pilih Paket --</option>
+                  <option>Paket Umrah Safara</option>
+                  <option>Paket Umrah Sukari</option>
+                  <option>Paket Umrah Safawi</option>
+                  <option>Paket Umrah Majol</option>
+                  <option>Konsultasi</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700">Pesan</label>
+                <textarea
+                  v-model="pesan"
+                  rows="3"
+                  placeholder="Tuliskan pertanyaan Anda..."
+                  class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+                ></textarea>
+              </div>
+              <button
+                type="button"
+                @click="kirimWA"
+                class="block w-full rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-3.5 text-sm font-bold text-white text-center transition hover:from-cta-600 hover:to-cta-800"
               >
-                <option value="">-- Pilih Paket --</option>
-                <option>Paket Umrah Safara</option>
-                <option>Paket Umrah Sukari</option>
-                <option>Paket Umrah Safawi</option>
-                <option>Paket Umrah Majol</option>
-                <option>Undefined / Konsultasi</option>
-              </select>
+                Kirim via WhatsApp
+              </button>
+            </form>
+          </div>
+
+          <!-- Google Maps -->
+          <div class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-100">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+              <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <svg class="h-5 w-5 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                {{ site.gmaps.title }}
+              </h3>
+              <a
+                :href="site.gmaps.url"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-secondary-600 transition hover:text-secondary-700"
+              >
+                Buka di Maps
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
             </div>
-            <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Pesan</label>
-              <textarea
-                v-model="pesan"
-                rows="3"
-                placeholder="Tuliskan pertanyaan Anda..."
-                class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
-              ></textarea>
+            <div class="relative aspect-[4/3] w-full sm:aspect-[16/8]">
+              <iframe
+                :src="site.gmaps.embedUrl"
+                :title="site.gmaps.title"
+                class="h-full w-full border-0"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
-            <button
-              type="button"
-              @click="kirimWA"
-              class="block w-full rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-3.5 text-sm font-bold text-white text-center transition hover:from-cta-600 hover:to-cta-800"
-            >
-              Kirim via WhatsApp
-            </button>
-          </form>
+          </div>
         </div>
       </div>
     </section>

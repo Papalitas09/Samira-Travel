@@ -5,7 +5,6 @@
   "description": "Samira Travel adalah penyelenggara perjalanan ibadah umrah dan haji yang berdedikasi untuk menghadirkan pengalaman ibadah yang aman, nyaman, dan penuh makna. Dengan mengusung semangat pelayanan sepenuh hati, kami hadir sebagai jembatan bagi umat Muslim di Indonesia untuk menunaikan panggilan ke Tanah Suci dengan tenang.",
   "phone": "+62 858-1178-2999",
   "whatsapp": "6285811782999",
-  "email": "info@samiratravel.id",
   "address": "Jl. Malaka Merah No. 7/6, Pondok Kopi, Duren Sawit, Jakarta Timur 13460",
   "operationalHours": "Senin - Sabtu: 08.00 - 20.00 WIB",
   "gmaps": {
@@ -27,7 +26,7 @@
     "facebook": {
       "label": "Facebook",
       "url": "https://web.facebook.com/samiratravel2026",
-      "handle": "Samira Travel"
+      "handle": "@samiratravelinternasional"
     },
     "youtube": {
       "label": "YouTube",
@@ -38,11 +37,6 @@
       "label": "WhatsApp",
       "url": "https://wa.me/+6285811782999",
       "handle": "Admin Samira Travel"
-    },
-    "email": {
-      "label": "Email",
-      "url": "mailto:info@samiratravel.id",
-      "handle": "info@samiratravel.id"
     }
   }
 }

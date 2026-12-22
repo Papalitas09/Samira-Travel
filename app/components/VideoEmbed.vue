@@ -11,7 +11,7 @@ defineProps<{
       <iframe
         :src="`https://www.youtube.com/embed/${videoId}`"
         class="absolute inset-0 h-full w-full"
-        title="judul || 'Video Samira Travel'"
+        :title="judul || 'Video Samira Travel'"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen

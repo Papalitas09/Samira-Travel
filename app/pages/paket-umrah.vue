@@ -19,6 +19,18 @@ useHead({
     <!-- Page header -->
     <section class="bg-primary-100 py-16 text-primary-950">
       <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <nav class="mb-4 flex items-center justify-center gap-1.5 text-sm text-primary-700" aria-label="Breadcrumb">
+          <NuxtLink to="/" class="inline-flex items-center gap-1 font-semibold transition hover:text-secondary-700">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10" />
+            </svg>
+            Beranda
+          </NuxtLink>
+          <svg class="h-3.5 w-3.5 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span class="font-bold text-secondary-700" aria-current="page">Paket Umrah</span>
+        </nav>
         <h1 class="text-4xl font-extrabold sm:text-5xl">Paket Umrah</h1>
         <p class="mx-auto mt-4 max-w-2xl text-slate-600">
           Pilih paket yang sesuai dengan kebutuhan dan budget Anda. Semua sudah termasuk visa, tiket, hotel, dan bimbingan ibadah.
@@ -45,7 +57,7 @@ useHead({
           </p>
         </div>
 
-        <div class="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
           <CostCard v-for="jadwal in schedulesData" :key="jadwal.id" :jadwal="jadwal" />
         </div>
       </div>

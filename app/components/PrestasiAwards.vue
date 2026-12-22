@@ -2,9 +2,12 @@
 const { openZoom } = useImageZoom();
 
 const photos = [
-  { src: "images/rekormuripandemi.jpeg", alt: "Rekor MURI Jamaah Terbanyak", label: "Rekor MURI Jamaah Terbanyak" },
-  { src: "images/World Record.webp", alt: "Keberangkatan jemaah Samira Travel", label: "World Record Guinness " },
-  { src: "/images/RekorMuri2.webp", alt: "Rekor Muri ", label: "Rekor Muri Pembacaan Lafal Talbiyah Masal" },
+  { src: "/images/RekorMuri2.webp", alt: "Rekor MURI Jamaah Terbanyak", label: "Rekor MURI Jamaah Terbanyak" },
+  { src: "/images/World Record.webp", alt: "Keberangkatan jemaah Samira Travel", label: "World Record Guinness" },
+  { src: "/images/penghargaan/penghargaan-rekor-muri-jamaah-terbanyak.jpeg", alt: "Rekor MURI Pembacaan Lafal Talbiyah Masal", label: "Rekor MURI Pembacaan Lafal Talbiyah Masal" },
+  { src: "/images/Saudia Best Umroh Travel Partner 2025.jpg", alt: "Penghargaan Saudia Best Umroh Travel Partner", label: "Saudia Best Umroh Travel Partner 2025" },
+  { src: "/images/APSI 2026.webp", alt: "Penghargaan APSI", label: "Anugerah Perjalanan Suci Indonesia (APSI)" },
+  { src: "/images/Anugerah Damai Indonesiaku.webp", alt: "Anugerah Damai Indonesiaku", label: "Anugerah Damai Indonesiaku" },
 ];
 
 const carouselRef = ref<HTMLElement | null>(null);
@@ -21,9 +24,17 @@ function goTo(index: number) {
 function onScroll() {
   const el = carouselRef.value;
   if (!el) return;
-  const width = el.clientWidth;
-  if (width === 0) return;
-  activeIndex.value = Math.round(el.scrollLeft / width);
+  let closest = 0;
+  let minDist = Infinity;
+  Array.from(el.children).forEach((child, i) => {
+    const item = child as HTMLElement;
+    const dist = Math.abs(item.offsetLeft - el.scrollLeft);
+    if (dist < minDist) {
+      minDist = dist;
+      closest = i;
+    }
+  });
+  activeIndex.value = closest;
 }
 
 const records = [
@@ -83,7 +94,7 @@ const awards = [
       </p>
     </div>
 
-    <!-- 3 Foto: carousel (mobile) / grid (desktop) -->
+    <!-- Foto: carousel (mobile) / grid (desktop) -->
     <div class="relative mt-12">
       <div
         ref="carouselRef"

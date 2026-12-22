@@ -1,0 +1,85 @@
+<script setup lang="ts">
+const items = [
+  {
+    title: "Pasti Travel/PPIU Berizin Resmi",
+    desc: "Terdaftar dan memiliki izin Penyelenggara Perjalanan Ibadah Umrah (PPIU) yang sah.",
+    icon: "badge",
+  },
+  {
+    title: "Pasti Jadwal Keberangkatan",
+    desc: "Tanggal, jam berangkat/pulang, serta durasi program jelas.",
+    icon: "calendar",
+  },
+  {
+    title: "Pasti Tiket & Penerbangan",
+    desc: "Maskapai, nomor penerbangan, dan tiket pulang-pergi sudah terkonfirmasi (hati-hati dengan harga tidak masuk akal).",
+    icon: "plane",
+  },
+  {
+    title: "Pasti Hotel",
+    desc: "Nama, kelas, alamat/lokasi di Makkah dan Madinah jelas (termasuk kelayakan dan jarak ke tempat ibadah).",
+    icon: "hotel",
+  },
+  {
+    title: "Pasti Visa",
+    desc: "Visa umrah terbit dan terurus sesuai ketentuan sebelum keberangkatan.",
+    icon: "visa",
+  },
+];
+</script>
+
+<template>
+  <section class="bg-gradient-to-br from-white to-primary-100 py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Perlindungan Jamaah</span>
+        <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+          Gerakan 5 Pasti Umrah
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">
+          Standar resmi Kementerian Agama RI untuk melindungi jamaah dari penipuan dan memastikan
+          setiap perjalanan ibadah terjamin.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div
+          v-for="(item, i) in items"
+          :key="i"
+          class="group relative flex flex-col rounded-3xl bg-white p-4 text-left shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5 sm:p-6"
+        >
+          <div class="flex items-center gap-3 text-left sm:gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-100 text-primary-700 sm:h-12 sm:w-12">
+              <svg
+                v-if="item.icon === 'badge'"
+                class="h-5 w-5 sm:h-6 sm:w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <svg v-else-if="item.icon === 'calendar'" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <svg v-else-if="item.icon === 'plane'" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+              <svg v-else-if="item.icon === 'hotel'" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V7a2 2 0 012-2h8a2 2 0 012 2v14M4 21h16M18 21V9a2 2 0 00-2-2h-4M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M9 13h6M9 17h6" />
+              </svg>
+              <svg v-else class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 8v4m0 4h.01" />
+              </svg>
+            </span>
+            <span class="text-3xl font-extrabold text-primary-200 sm:text-4xl">{{ i + 1 }}</span>
+          </div>
+
+          <h3 class="mt-2.5 text-lg font-extrabold text-slate-900 sm:mt-4">{{ item.title }}</h3>
+          <p class="mt-0.5 text-sm leading-relaxed text-slate-600 sm:mt-2">{{ item.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

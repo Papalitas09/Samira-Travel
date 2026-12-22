@@ -10,8 +10,8 @@ const { openZoom } = useImageZoom();
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
     <div
       v-for="(f, i) in foto"
-      :key="f"
-      class="group relative aspect-square cursor-pointer overflow-hidden rounded-xl"
+      :key="`${f}-${i}`"
+      class="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-3xl"
       @click="openZoom(f, `Galeri Samira Travel ${i + 1}`)"
     >
       <img
