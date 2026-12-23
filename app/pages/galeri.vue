@@ -11,41 +11,73 @@ useHead({
 });
 
 const fotoPerjalanan = [
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
+  { src: "/images/placeholder-umrah.svg", kategori: "perjalanan" },
 ];
 
 const fotoPrestasi = [
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
+  { src: "/images/placeholder-umrah.svg", kategori: "prestasi" },
+  { src: "/images/placeholder-umrah.svg", kategori: "prestasi" },
+  { src: "/images/placeholder-umrah.svg", kategori: "prestasi" },
+  { src: "/images/placeholder-umrah.svg", kategori: "prestasi" },
 ];
 
+const semuaFoto = [...fotoPerjalanan, ...fotoPrestasi];
+
 const videoPenghargaan = [
-  { id: "R2VNYpLhiZE", judul: "Guinness World Records Samira Travel" },
-  { id: "nWEBZHw7okg", judul: "Rekor MURI Jamaah Terbanyak Samira Travel" },
-  { id: "9ONwM35Re7Q", judul: "Rekor MURI Pembacaan Lafal Talbiyah Masal" },
-  { id: "auKT28DDX2Y", judul: "Penghargaan APSI 2026" },
+  { id: "R2VNYpLhiZE", judul: "Guinness World Records Samira Travel", kategori: "penghargaan" },
+  { id: "nWEBZHw7okg", judul: "Rekor MURI Jamaah Terbanyak Samira Travel", kategori: "penghargaan" },
+  { id: "9ONwM35Re7Q", judul: "Rekor MURI Pembacaan Lafal Talbiyah Masal", kategori: "penghargaan" },
+  { id: "auKT28DDX2Y", judul: "Penghargaan APSI 2026", kategori: "penghargaan" },
 ];
 
 const videoPerjalanan = [
-  { id: "dQw4w9WgXcQ", judul: "Perjalanan Umrah Jamaah Samira Travel" },
-  { id: "tgbNymZ7vqY", judul: "Momen Ibadah di Tanah Suci" },
-  { id: "CKX8y9ZkYQM", judul: "Dokumentasi Kebersamaan Jamaah" },
+  { id: "dQw4w9WgXcQ", judul: "Perjalanan Umrah Jamaah Samira Travel", kategori: "perjalanan" },
+  { id: "tgbNymZ7vqY", judul: "Momen Ibadah di Tanah Suci", kategori: "perjalanan" },
+  { id: "CKX8y9ZkYQM", judul: "Dokumentasi Kebersamaan Jamaah", kategori: "perjalanan" },
 ];
 
 const videoTestimoni = [
-  { id: "8j8xMq1B8W", judul: "Testimoni Jamaah — Pelayanan Terbaik" },
-  { id: "Qk5DktFFIOE", judul: "Testimoni Jamaah — Kesan Beribadah" },
-  { id: "M7lc1UVf-VE", judul: "Testimoni Jamaah — Keluarga Berangkat Bersama" },
+  { id: "8j8xMq1B8W", judul: "Testimoni Jamaah — Pelayanan Terbaik", kategori: "testimoni" },
+  { id: "Qk5DktFFIOE", judul: "Testimoni Jamaah — Kesan Beribadah", kategori: "testimoni" },
+  { id: "M7lc1UVf-VE", judul: "Testimoni Jamaah — Keluarga Berangkat Bersama", kategori: "testimoni" },
 ];
+
+const semuaVideo = [...videoPenghargaan, ...videoPerjalanan, ...videoTestimoni];
+
+const pilihanFilterFoto = [
+  { nilai: "semua", label: "Semua" },
+  { nilai: "perjalanan", label: "Perjalanan" },
+  { nilai: "prestasi", label: "Prestasi" },
+];
+
+const pilihanFilterVideo = [
+  { nilai: "semua", label: "Semua" },
+  { nilai: "perjalanan", label: "Perjalanan" },
+  { nilai: "testimoni", label: "Testimoni" },
+  { nilai: "penghargaan", label: "Penghargaan" },
+];
+
+const filterFoto = ref("semua");
+const filterVideo = ref("semua");
+
+const fotoTerfilter = computed(() =>
+  filterFoto.value === "semua"
+    ? semuaFoto
+    : semuaFoto.filter((f) => f.kategori === filterFoto.value),
+);
+
+const videoTerfilter = computed(() =>
+  filterVideo.value === "semua"
+    ? semuaVideo
+    : semuaVideo.filter((v) => v.kategori === filterVideo.value),
+);
 </script>
 
 <template>
@@ -73,52 +105,69 @@ const videoTestimoni = [
       </div>
     </section>
 
-    <!-- Foto Perjalanan -->
+    <!-- Area Foto -->
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-extrabold text-slate-900">📷 Foto Perjalanan Umrah</h2>
-      <p class="mt-2 text-slate-600">Momen-momen ibadah dan kebersamaan jamaah selama di Tanah Suci.</p>
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">📷 Galeri Foto</h2>
+          <p class="mt-2 text-slate-600">Momen-momen ibadah, kebersamaan, serta pencapaian Samira Travel.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori foto">
+          <button
+            v-for="p in pilihanFilterFoto"
+            :key="p.nilai"
+            type="button"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition"
+            :class="filterFoto === p.nilai
+              ? 'bg-primary-950 text-white shadow'
+              : 'bg-primary-100/70 text-primary-800 hover:bg-primary-100'"
+            :aria-pressed="filterFoto === p.nilai"
+            @click="filterFoto = p.nilai"
+          >
+            {{ p.label }}
+          </button>
+        </div>
+      </div>
+
       <div class="mt-8">
-        <GalleryGrid :foto="fotoPerjalanan" />
+        <GalleryGrid :foto="fotoTerfilter" />
       </div>
     </section>
 
-    <!-- Foto Prestasi -->
+    <!-- Area Video -->
     <section class="bg-primary-100/60 py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-extrabold text-slate-900">🏅 Foto Prestasi &amp; Penghargaan</h2>
-        <p class="mt-2 text-slate-600">Dokumentasi rekor dan penghargaan yang diraih Samira Travel.</p>
-        <div class="mt-8">
-          <GalleryGrid :foto="fotoPrestasi" />
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">🎬 Galeri Video</h2>
+            <p class="mt-2 text-slate-600">Saksikan perjalanan, testimoni, dan pencapaian Samira Travel.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori video">
+            <button
+              v-for="p in pilihanFilterVideo"
+              :key="p.nilai"
+              type="button"
+              class="rounded-full px-4 py-2 text-sm font-semibold transition"
+              :class="filterVideo === p.nilai
+                ? 'bg-primary-950 text-white shadow'
+                : 'bg-white/70 text-primary-800 hover:bg-white'"
+              :aria-pressed="filterVideo === p.nilai"
+              @click="filterVideo = p.nilai"
+            >
+              {{ p.label }}
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Video Perjalanan -->
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-extrabold text-slate-900">🎬 Video Perjalanan</h2>
-      <p class="mt-2 text-slate-600">Dokumentasi perjalanan ibadah dan kebersamaan jamaah selama di Tanah Suci.</p>
-      <div class="mt-8 grid gap-8 lg:grid-cols-2">
-        <VideoEmbed v-for="v in videoPerjalanan" :key="v.id" :video-id="v.id" :judul="v.judul" />
-      </div>
-    </section>
-
-    <!-- Video Testimoni -->
-    <section class="bg-primary-100/60 py-16">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-extrabold text-slate-900">💬 Video Testimoni Jamaah</h2>
-        <p class="mt-2 text-slate-600">Kesan dan cerita dari jamaah yang telah berangkat bersama Samira Travel.</p>
         <div class="mt-8 grid gap-8 lg:grid-cols-2">
-          <VideoEmbed v-for="v in videoTestimoni" :key="v.id" :video-id="v.id" :judul="v.judul" />
+          <VideoEmbed
+            v-for="v in videoTerfilter"
+            :key="v.id"
+            :video-id="v.id"
+            :judul="v.judul"
+            :kategori="v.kategori"
+          />
         </div>
-      </div>
-    </section>
-
-    <!-- Video Penghargaan -->
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-extrabold text-slate-900">🏆 Video Penghargaan</h2>
-      <p class="mt-2 text-slate-600">Saksikan momen-momen pencapaian dan penghargaan Samira Travel.</p>
-      <div class="mt-8 grid gap-8 lg:grid-cols-2">
-        <VideoEmbed v-for="v in videoPenghargaan" :key="v.id" :video-id="v.id" :judul="v.judul" />
       </div>
     </section>
   </div>

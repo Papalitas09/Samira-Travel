@@ -1,0 +1,94 @@
+[
+  {
+    "nama": "SAFARA",
+    "ikon": "🕌",
+    "warna": "sky",
+    "hotel": {
+      "mekah": {
+        "nama": "Talat Ajyad / Trust Ajyad / Kayan ar-Raya / setara",
+        "jarak": "±750–800 m dari Masjidil Haram (jalan 10–12 menit)",
+        "bintang": 3
+      },
+      "madinah": {
+        "nama": "Plaza in Ohud / Maysan al Taqwa / setara",
+        "jarak": "500 m dari Masjid Nabawi (jalan ±10 menit)",
+        "bintang": 3
+      }
+    },
+    "benefit": [
+      "Visa & tiket pulang-pergi",
+      "Hotel dekat Masjidil Haram",
+      "Makan 3x sehari",
+      "Bimbingan Muthawif"
+    ]
+  },
+  {
+    "nama": "SAFAWI",
+    "ikon": "🌟",
+    "warna": "amber",
+    "hotel": {
+      "mekah": {
+        "nama": "Grand al Masa / Ramada al Faizin / Maysan al Maqam / setara",
+        "jarak": "650 m dari Masjidil Haram (jalan kaki 8–10 menit)",
+        "bintang": 4
+      },
+      "madinah": {
+        "nama": "Arkan al Manar / Durrat al Eiman / setara",
+        "jarak": "300 m dari Masjid Nabawi (jalan kaki ±5 menit)",
+        "bintang": 4
+      }
+    },
+    "benefit": [
+      "Transportasi private",
+      "Hotel bintang 4",
+      "Makan buffet 3x sehari",
+      "Tour ziarah lengkap"
+    ]
+  },
+  {
+    "nama": "SUKARI",
+    "ikon": "✨",
+    "warna": "emerald",
+    "hotel": {
+      "mekah": {
+        "nama": "Anjum / Address Jabal Omar / Hilton Convention",
+        "jarak": "300 m dari Masjidil Haram (jalan 7–8 menit)",
+        "bintang": 4
+      },
+      "madinah": {
+        "nama": "Grand Plaza / Golden Tulip Ansar / setara",
+        "jarak": "150 m dari Masjid Nabawi (jalan ±5 menit)",
+        "bintang": 4
+      }
+    },
+    "benefit": [
+      "Hotel lebih dekat ke Masjid",
+      "Tour ziarah",
+      "Asuransi perjalanan",
+      "Bimbingan Muthawif"
+    ]
+  },
+  {
+    "nama": "MAJOL",
+    "ikon": "👑",
+    "warna": "premium",
+    "hotel": {
+      "mekah": {
+        "nama": "Movenpick / Pullman Zam Zam / Rayhan Rotana / setara",
+        "jarak": "Depan pelataran Masjidil Haram (Zamzam Tower)",
+        "bintang": 5
+      },
+      "madinah": {
+        "nama": "Taiba Front / Al Haritia / Al Zahaby / Al Aqeeq / setara",
+        "jarak": "50 m depan pelataran Masjid Nabawi",
+        "bintang": 5
+      }
+    },
+    "benefit": [
+      "Hotel bintang 5 dekat Masjid",
+      "Transportasi private premium",
+      "Bimbingan ibadah khusus",
+      "Koper & perlengkapan ibadah"
+    ]
+  }
+]

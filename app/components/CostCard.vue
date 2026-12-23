@@ -15,6 +15,7 @@ const props = defineProps<{
     bandara: string;
     hargaMulai: number;
   };
+  kompak?: boolean;
 }>();
 
 const { trackEvent } = useAnalytics();
@@ -42,8 +43,12 @@ const formatTanggal = (iso: string) =>
   <article
     class="group flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5"
   >
-    <!-- ===== Poster ===== -->
-    <div class="relative aspect-[4/5] cursor-pointer overflow-hidden sm:aspect-[3/4]" @click="openZoom(jadwal.poster, jadwal.judul)">
+    <!-- ===== Poster (vertikal) ===== -->
+    <div
+      class="relative cursor-pointer overflow-hidden"
+      :class="kompak ? 'aspect-[3/4]' : 'aspect-[2/3]'"
+      @click="openZoom(jadwal.poster, jadwal.judul)"
+    >
       <img
         :src="jadwal.poster"
         :alt="jadwal.judul"
@@ -51,7 +56,7 @@ const formatTanggal = (iso: string) =>
         loading="lazy"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 p-4">
+      <div class="absolute inset-x-0 bottom-0" :class="kompak ? 'p-3' : 'p-4'">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-primary-800 shadow-sm">
           <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -62,43 +67,43 @@ const formatTanggal = (iso: string) =>
     </div>
 
     <!-- ===== Body ===== -->
-    <div class="flex flex-1 flex-col p-4">
+    <div class="flex flex-1 flex-col" :class="kompak ? 'p-4' : 'p-4'">
       <!-- Title -->
-      <h3 class="text-base font-extrabold leading-snug tracking-tight text-slate-900">
+      <h3 class="font-extrabold leading-snug tracking-tight text-slate-900" :class="kompak ? 'text-sm' : 'text-base'">
         {{ jadwal.judul }}
       </h3>
 
       <!-- Tanggal -->
-      <div class="mt-4 space-y-3 text-sm text-slate-600">
-        <p class="flex items-start gap-2.5">
-          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div class="mt-3 space-y-2.5" :class="kompak ? 'text-[13px]' : 'text-sm'">
+        <p class="flex items-start gap-2">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </span>
           <span class="leading-snug">
-            <span class="block text-xs text-slate-400">Keberangkatan</span>
+            <span class="block text-[11px] text-slate-400">Keberangkatan</span>
             <span class="font-semibold text-slate-700">{{ formatTanggal(jadwal.berangkat) }}</span>
           </span>
         </p>
-        <p class="flex items-start gap-2.5">
-          <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <p class="flex items-start gap-2">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </span>
           <span class="leading-snug">
-            <span class="block text-xs text-slate-400">Pulang</span>
+            <span class="block text-[11px] text-slate-400">Pulang</span>
             <span class="font-semibold text-slate-700">{{ formatTanggal(jadwal.pulang) }}</span>
           </span>
         </p>
       </div>
 
-      <div class="mt-4 border-t border-dashed border-slate-200 pt-4">
+      <div class="mt-3 border-t border-dashed border-slate-200 pt-3">
         <!-- Maskapai -->
-        <p class="flex items-center gap-2.5 text-sm text-slate-600">
-          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <p class="flex items-center gap-2 text-sm text-slate-600">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
             </svg>
           </span>
@@ -106,9 +111,9 @@ const formatTanggal = (iso: string) =>
         </p>
 
         <!-- Start point -->
-        <p class="mt-2.5 flex items-center gap-2.5 text-sm text-slate-600">
-          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <p class="mt-2 flex items-center gap-2 text-sm text-slate-600">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </span>
@@ -117,7 +122,7 @@ const formatTanggal = (iso: string) =>
       </div>
 
       <!-- Harga mulai -->
-      <div class="mt-4 rounded-xl bg-primary-100/50 px-3.5 py-2.5 ring-1 ring-primary-100">
+      <div class="mt-3 rounded-xl bg-primary-100/50 px-3.5 py-2.5 ring-1 ring-primary-100">
         <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Harga Mulai</p>
         <p class="mt-0.5 break-words text-base font-extrabold tracking-tight text-secondary-700">{{ formatRupiah(jadwal.hargaMulai) }}</p>
       </div>

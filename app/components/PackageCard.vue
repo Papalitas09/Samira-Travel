@@ -5,13 +5,12 @@ const props = defineProps<{
   paket: {
     id: string;
     nama: string;
-    tipe: string;
-    harga: number;
+    tema: string;
+    hargaMulai: number;
     badge?: string;
     hotel: {
       nama: string;
       jarak: string;
-      rating: string;
       bintang: number;
     };
     fasilitas: string[];
@@ -35,17 +34,15 @@ const formatRupiah = (value: number) =>
 const starCount = computed(() => Array.from({ length: props.paket.hotel.bintang }, (_, i) => i));
 
 /**
- * Warna aksen per tipe paket — menciptakan perbedaan psikologis antar tingkatan.
- * Majol sengaja dibedakan total (kartu gelap + aksen emas) agar terasa istimewa.
+ * Warna aksen per tema paket — menciptakan perbedaan psikologis antar kategori.
  */
 const aksen = computed(() => {
   const map: Record<string, Record<string, string>> = {
-    Safara: {
+    reguler: {
       card: "bg-white",
       ring: "ring-slate-100 hover:ring-sky-200",
       bar: "bg-sky-500",
       header: "from-sky-100 to-sky-200/70",
-      eyebrow: "text-sky-600",
       title: "text-primary-950",
       panel: "bg-slate-50 ring-slate-100",
       panelLabel: "text-slate-400",
@@ -60,12 +57,11 @@ const aksen = computed(() => {
       benefitText: "text-slate-700",
       check: "bg-cta-100 text-cta-700",
     },
-    Sukari: {
+    wisata: {
       card: "bg-white",
       ring: "ring-slate-100 hover:ring-emerald-200",
       bar: "bg-emerald-500",
       header: "from-emerald-100 to-emerald-200/70",
-      eyebrow: "text-emerald-600",
       title: "text-primary-950",
       panel: "bg-slate-50 ring-slate-100",
       panelLabel: "text-slate-400",
@@ -80,12 +76,11 @@ const aksen = computed(() => {
       benefitText: "text-slate-700",
       check: "bg-cta-100 text-cta-700",
     },
-    Safawi: {
+    spesial: {
       card: "bg-white",
       ring: "ring-slate-100 hover:ring-amber-200",
       bar: "bg-amber-500",
       header: "from-amber-100 to-amber-200/70",
-      eyebrow: "text-amber-600",
       title: "text-primary-950",
       panel: "bg-slate-50 ring-slate-100",
       panelLabel: "text-slate-400",
@@ -100,12 +95,11 @@ const aksen = computed(() => {
       benefitText: "text-slate-700",
       check: "bg-cta-100 text-cta-700",
     },
-    Majol: {
+    khusus: {
       card: "bg-gradient-to-b from-[#0a1e4e] via-[#0d2759] to-[#103065]",
       ring: "ring-[#1b3a7a]/60 hover:ring-blue-500",
       bar: "bg-gradient-to-r from-amber-400 to-yellow-500",
       header: "from-[#0a1e4e] via-[#0d2759] to-[#0a1e4e]",
-      eyebrow: "text-amber-300",
       title: "text-white",
       panel: "bg-white/10 ring-white/10",
       panelLabel: "text-blue-300",
@@ -120,8 +114,27 @@ const aksen = computed(() => {
       benefitText: "text-blue-100",
       check: "bg-amber-400/20 text-amber-300",
     },
+    furoda: {
+      card: "bg-gradient-to-b from-[#3b0a0a] via-[#4a0d0d] to-[#561010]",
+      ring: "ring-[#7a1b1b]/60 hover:ring-red-500",
+      bar: "bg-gradient-to-r from-amber-400 to-yellow-500",
+      header: "from-[#3b0a0a] via-[#4a0d0d] to-[#3b0a0a]",
+      title: "text-white",
+      panel: "bg-white/10 ring-white/10",
+      panelLabel: "text-red-300",
+      panelText: "text-red-50",
+      icon: "bg-amber-400/20 text-amber-300",
+      panelMuted: "text-red-200",
+      dist: "text-amber-300",
+      divider: "border-white/15",
+      star: "text-amber-400",
+      starMuted: "text-red-200",
+      benefitLabel: "text-red-300",
+      benefitText: "text-red-100",
+      check: "bg-amber-400/20 text-amber-300",
+    },
   };
-  return map[props.paket.tipe] ?? map.Safara;
+  return map[props.paket.tema] ?? map.reguler;
 });
 </script>
 
@@ -130,11 +143,11 @@ const aksen = computed(() => {
     class="group relative flex flex-col overflow-hidden rounded-3xl shadow-sm ring-1 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5"
     :class="[aksen.card, aksen.ring]"
   >
-    <!-- Garis aksen atas: penanda warna tingkatan -->
+    <!-- Garis aksen atas -->
     <div class="h-1.5 w-full" :class="aksen.bar"></div>
 
     <!-- ===== Header: Nama Paket ===== -->
-    <div class="relative bg-gradient-to-br px-6 pb-5 pt-5" :class="aksen.header">
+    <div class="relative bg-gradient-to-br px-6 pb-5 pt-6" :class="aksen.header">
       <span
         v-if="paket.badge"
         class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-blue-950 shadow-sm"
@@ -144,10 +157,13 @@ const aksen = computed(() => {
         </svg>
         {{ paket.badge }}
       </span>
-      <p class="text-xs font-bold uppercase tracking-widest" :class="aksen.eyebrow">{{ paket.tipe }}</p>
       <h3 class="mt-1.5 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl" :class="aksen.title">
         {{ paket.nama }}
       </h3>
+      <p class="mt-1 text-xs font-semibold" :class="aksen.panelMuted">Harga mulai</p>
+      <p class="mt-0.5 text-lg font-extrabold tracking-tight" :class="aksen.dist">
+        {{ formatRupiah(paket.hargaMulai) }}
+      </p>
     </div>
 
     <!-- ===== Body ===== -->
@@ -201,7 +217,7 @@ const aksen = computed(() => {
       <!-- Tombol WhatsApp -->
       <div class="mt-auto pt-6">
         <a
-          :href="`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Assalamualaikum, saya tertarik dengan ' + paket.nama + ' (Rp ' + formatRupiah(paket.harga) + '). Mohon info lebih lanjut.')}`"
+          :href="`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Assalamualaikum, saya tertarik dengan ' + paket.nama + ' (mulai ' + formatRupiah(paket.hargaMulai) + '). Mohon info lebih lanjut.')}`"
           target="_blank"
           class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-cta-500 to-cta-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:from-cta-600 hover:to-cta-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-cta-500 focus-visible:ring-offset-2"
           @click="handleOrderClick"

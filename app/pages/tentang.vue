@@ -42,10 +42,10 @@ useHead({
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <img
-          src="/images/SamiraTravelBersama.webp"
+          src="/images/gallery/SamiraTravelBersama.webp"
           alt="Tentang Samira Travel"
           class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl lg:order-2"
-          @click="openZoom('/images/SamiraTravelBersama.webp', 'Tentang Samira Travel')"
+          @click="openZoom('/images/gallery/SamiraTravelBersama.webp', 'Tentang Samira Travel')"
         />
         <div class="lg:order-1">
           <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Siapa Kami</span>
@@ -92,61 +92,51 @@ useHead({
     <!-- Penghargaan & Rekor -->
     <PrestasiAwards />
 
-    <!-- Visi Misi -->
-    <section class="bg-primary-100/60 py-16 lg:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-8 lg:grid-cols-3">
-          <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100">
-            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-2xl">🎯</span>
-            <h3 class="mt-5 text-xl font-extrabold text-slate-900">Visi</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Menjadi agen travel Umrah &amp; Haji yang paling dipercaya dan memberikan pelayanan terbaik di Indonesia.
-            </p>
-          </div>
-          <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100">
-            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary-50 text-2xl">🚀</span>
-            <h3 class="mt-5 text-xl font-extrabold text-slate-900">Misi</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Memberangkatkan jamaah dengan nyaman, aman, dan terjangkau serta memberikan bimbingan ibadah yang berkualitas.
-            </p>
-          </div>
-          <div class="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100">
-            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-2xl">🏆</span>
-            <h3 class="mt-5 text-xl font-extrabold text-slate-900">Nilai Kami</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
-              Kejujuran, transparansi, dan pelayanan yang penuh keikhlasan adalah fondasi setiap perjalanan kami.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Keunggulan -->
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div class="text-center">
         <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Kenapa Memilih Kami</span>
         <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">Keunggulan Samira Travel</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">
+          6 alas an mengapa ribuan jamaah mempercayakan perjalanan ibadahnya kepada Samira Travel.
+        </p>
       </div>
-      <div class="mx-auto mt-12 max-w-md space-y-8 lg:max-w-none lg:grid lg:grid-cols-4 lg:gap-8 lg:space-y-0">
-        <div class="text-center">
-          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800">🛡️</span>
-          <h4 class="mt-4 font-bold text-slate-900">Legalitas Resmi</h4>
-          <p class="mt-2 text-sm text-slate-600">Berizin resmi Kemenag dengan jadwal, tiket, visa, dan hotel sesuai prinsip 5 Pasti Umrah.</p>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="group rounded-3xl bg-white p-7 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800 transition duration-300 group-hover:bg-primary-200">🛡️</span>
+          <h4 class="mt-4 text-lg font-extrabold text-slate-900">Legalitas Resmi</h4>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Berizin resmi Kemenag dengan jadwal, tiket, visa, dan hotel sesuai prinsip 5 Pasti Umrah.</p>
         </div>
-        <div class="text-center">
-          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800">💰</span>
-          <h4 class="mt-4 font-bold text-slate-900">Umrah Dulu, Bayar Nanti</h4>
-          <p class="mt-2 text-sm text-slate-600">Pembiayaan syariah dari mitra resmi: berangkat dulu, lunasi secara bertahap.</p>
+
+        <div class="group rounded-3xl bg-white p-7 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800 transition duration-300 group-hover:bg-primary-200">💰</span>
+          <h4 class="mt-4 text-lg font-extrabold text-slate-900">Umrah Dulu, Bayar Nanti</h4>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Pembiayaan syariah dari mitra resmi: berangkat dulu, lunasi secara bertahap.</p>
         </div>
-        <div class="text-center">
-          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800">📖</span>
-          <h4 class="mt-4 font-bold text-slate-900">Bimbingan Sesuai Sunnah</h4>
-          <p class="mt-2 text-sm text-slate-600">Didampingi Tour Leader dan Muthawwif berpengalaman untuk kenyamanan ibadah semua usia.</p>
+
+        <div class="group rounded-3xl bg-white p-7 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800 transition duration-300 group-hover:bg-primary-200">📖</span>
+          <h4 class="mt-4 text-lg font-extrabold text-slate-900">Bimbingan Sesuai Sunnah</h4>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Didampingi Tour Leader dan Muthawwif berpengalaman untuk kenyamanan ibadah semua usia.</p>
         </div>
-        <div class="text-center">
-          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800">🏨</span>
-          <h4 class="mt-4 font-bold text-slate-900">Fasilitas Transparan</h4>
-          <p class="mt-2 text-sm text-slate-600">Hotel strategis, transportasi nyaman, dan makanan nusantara tanpa biaya tersembunyi.</p>
+
+        <div class="group rounded-3xl bg-white p-7 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800 transition duration-300 group-hover:bg-primary-200">🏨</span>
+          <h4 class="mt-4 text-lg font-extrabold text-slate-900">Fasilitas Transparan</h4>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Hotel strategis, transportasi nyaman, dan makanan nusantara tanpa biaya tersembunyi.</p>
+        </div>
+
+        <div class="group rounded-3xl bg-white p-7 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800 transition duration-300 group-hover:bg-primary-200">🏆</span>
+          <h4 class="mt-4 text-lg font-extrabold text-slate-900">Rekor MURI &amp; Penghargaan</h4>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Pemegang rekor MURI jamaah terbanyak serta penghargaan nasional dan internasional.</p>
+        </div>
+
+        <div class="group rounded-3xl bg-white p-7 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary-900/5">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-3xl text-primary-800 transition duration-300 group-hover:bg-primary-200">🤝</span>
+          <h4 class="mt-4 text-lg font-extrabold text-slate-900">Pelayanan Sepenuh Hati</h4>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Didukung tim profesional yang melayani dengan tulus dan mendampingi sejak pendaftaran hingga kembali.</p>
         </div>
       </div>
     </section>

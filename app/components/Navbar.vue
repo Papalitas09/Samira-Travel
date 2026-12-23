@@ -7,6 +7,7 @@ const links = [
   { to: "/", label: "Beranda" },
   { to: "/tentang", label: "Tentang" },
   { to: "/paket-umrah", label: "Paket Umrah" },
+  { to: "/paket-haji", label: "Paket Haji" },
   { to: "/galeri", label: "Galeri & Video" },
   { to: "/kontak", label: "Kontak" },
 ];
