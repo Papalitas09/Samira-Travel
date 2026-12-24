@@ -8,6 +8,7 @@ const { openZoom } = useImageZoom();
 const labelKategori: Record<string, string> = {
   perjalanan: "🕋 Perjalanan",
   prestasi: "🏅 Prestasi",
+  lainnya: "📄 Lainnya",
 };
 </script>
 
@@ -26,7 +27,7 @@ const labelKategori: Record<string, string> = {
         loading="lazy"
       />
       <div class="absolute inset-0 flex items-end bg-gradient-to-t from-black/50 to-transparent opacity-0 transition group-hover:opacity-100">
-        <span v-if="labelKategori[f.kategori]" class="p-3 text-xs font-semibold text-white">
+        <span v-if="labelKategori[f.kategori] && f.kategori !== 'perjalanan' && f.kategori !== 'prestasi' && f.kategori !== 'lainnya'" class="p-3 text-xs font-semibold text-white">
           {{ labelKategori[f.kategori] }}
         </span>
       </div>

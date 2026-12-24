@@ -2,12 +2,12 @@
 const { openZoom } = useImageZoom();
 
 const photos = [
-  { src: "/images/penghargaan/penghargaan-rekor-muri-jamaah-terbanyak.jpeg", alt: "Rekor MURI Jamaah Terbanyak", label: "Rekor MURI Jamaah Terbanyak" },
-  { src: "/images/World Record.webp", alt: "Keberangkatan jemaah Samira Travel", label: "World Record Guinness" },
-  { src: "/images/RekorMuri2.webp", alt: "Rekor MURI Pembacaan Lafal Talbiyah Masal", label: "Rekor MURI Pembacaan Lafal Talbiyah Masal" },
-  { src: "/images/Saudia Best Umroh Travel Partner 2025.jpg", alt: "Penghargaan Saudia Best Umroh Travel Partner", label: "Saudia Best Umroh Travel Partner 2025" },
-  { src: "/images/APSI 2026.webp", alt: "Penghargaan APSI", label: "Anugerah Perjalanan Suci Indonesia (APSI)" },
-  { src: "/images/Anugerah Damai Indonesiaku.webp", alt: "Anugerah Damai Indonesiaku", label: "Anugerah Damai Indonesiaku" },
+  { src: "/images/penghargaan/rekor-muri-jamaah-terbanyak-masa-pandemi.webp", alt: "Rekor MURI Jamaah Terbanyak", label: "Rekor MURI Jamaah Terbanyak" },
+  { src: "/images/penghargaan/rekor-muri-lafal-talbiyah-terbanyak.webp", alt: "Rekor MURI Pembacaan Lafal Talbiyah Masal", label: "Rekor MURI Pembacaan Lafal Talbiyah Masal" },
+  { src: "/images/penghargaan/rekor-muri-jamaah-terbanyak-satu-tahun.webp", alt: "Rekor MURI Jamaah Terbanyak Satu Tahun", label: "Rekor MURI Jamaah Terbanyak Satu Tahun" },
+  { src: "/images/penghargaan/saudia-best-umroh-travel-partner-2025.webp", alt: "Penghargaan Saudia Best Umroh Travel Partner", label: "Saudia Best Umroh Travel Partner 2025" },
+  { src: "/images/penghargaan/World Record.webp", alt: "Keberangkatan jemaah Samira Travel", label: "World Record Guinness" },
+  { src: "/images/penghargaan/apsi-2026-jamaah-terbanyaak.webp", alt: "Penghargaan APSI", label: "Anugerah Perjalanan Suci Indonesia (APSI)" },
 ];
 
 const carouselRef = ref<HTMLElement | null>(null);

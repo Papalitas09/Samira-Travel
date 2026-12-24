@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { openZoom } = useImageZoom();
 
-const fotoPPIU = "/images/PPIU-RESMI-SAMIRA-TRAVEL.webp";
+const fotoPPIU = "/images/Other/PPIU-RESMI-SAMIRA-TRAVEL.webp";
 
 const poin = [
   "Terdaftar & berizin resmi Kementerian Agama Republik Indonesia",

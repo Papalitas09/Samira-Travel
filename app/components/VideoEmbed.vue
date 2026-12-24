@@ -2,7 +2,9 @@
 const props = defineProps<{
   videoId: string;
   judul?: string;
-  kategori?: string;
+  kategori?: string | string[];
+  /** Mulai video pada detik tertentu (optional). Contoh: 90 = mulai pada 1:30. */
+  mulaiDetik?: number;
 }>();
 
 const labelKategori: Record<string, string> = {
@@ -10,6 +12,12 @@ const labelKategori: Record<string, string> = {
   testimoni: "💬 Testimoni",
   penghargaan: "🏆 Penghargaan",
 };
+
+const labelKategoris = computed(() => {
+  const kategori = props.kategori;
+  const kategoris = Array.isArray(kategori) ? kategori : kategori ? [kategori] : [];
+  return kategoris.map((k) => labelKategori[k]).filter((l): l is string => Boolean(l));
+});
 
 const dimainkan = ref(false);
 const thumbnail = computed(() => `https://i.ytimg.com/vi/${props.videoId}/hqdefault.jpg`);
@@ -24,7 +32,7 @@ function putar() {
     <div class="relative aspect-video">
       <iframe
         v-if="dimainkan"
-        :src="`https://www.youtube.com/embed/${videoId}?autoplay=1`"
+        :src="`https://www.youtube.com/embed/${videoId}?autoplay=1${props.mulaiDetik ? `&start=${props.mulaiDetik}` : ''}`"
         class="absolute inset-0 h-full w-full"
         :title="judul || 'Video Samira Travel'"
         frameborder="0"
@@ -53,12 +61,15 @@ function putar() {
           </span>
         </span>
       </button>
-      <span
-        v-if="!dimainkan && labelKategori[kategori]"
-        class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm"
-      >
-        {{ labelKategori[kategori] }}
-      </span>
+      <div v-if="!dimainkan && labelKategoris.length" class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <span
+          v-for="label in labelKategoris"
+          :key="label"
+          class="rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm"
+        >
+          {{ label }}
+        </span>
+      </div>
     </div>
     <div v-if="judul" class="border-t border-primary-200 px-5 py-4">
       <p class="text-sm font-semibold text-primary-950">{{ judul }}</p>

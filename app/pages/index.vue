@@ -8,15 +8,15 @@ const paketUmrahPreview = paketUmrah.slice(0, 4);
 
 const badgeMuri = [
   {
-    src: "/images/Other/rekor-muri-jamaah-terbanyak-masa-pandemi.png",
+    src: "/images/Other/rekor-muri-jamaah-terbanyak-masa-pandemi.webp",
     alt: "Rekor MURI Jamaah Terbanyak Masa Pandemi",
   },
   {
-    src: "/images/Other/rekor-muri-jamaah-terbanyak-lafal-talbiyah-terbanyak.png",
+    src: "/images/Other/rekor-muri-jamaah-terbanyak-lafal-talbiyah-terbanyak.webp",
     alt: "Rekor MURI Lafal Talbiyah Terbanyak",
   },
   {
-    src: "/images/Other/rekor-muri-jamaah-terbanyak-sepanjang-tahun-2024.png",
+    src: "/images/Other/rekor-muri-jamaah-terbanyak-sepanjang-tahun-2024.webp",
     alt: "Rekor MURI Jamaah Terbanyak Satu Tahun",
   },
 ];
@@ -24,29 +24,29 @@ const badgeMuri = [
 const { openZoom } = useImageZoom();
 
 const galeriPreview = [
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
-  "/images/placeholder-umrah.svg",
+  "/images/perjalanan/samira-travel-memori-depan-kabah.webp",
+  "/images/perjalanan/samira-travel-perjalanan-4.webp",
+  "/images/perjalanan/samira-travel-perjalanan-5.webp",
+  "/images/perjalanan/samira-travel-perjalanan-dokumentasi-1.webp",
+  "/images/perjalanan/samira-travel-perjalanan-dokumentasi-2.webp",
+  "/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-3.webp",
 ].slice(0, 6);
 
 const videoTestimoni = [
-  { id: "8j8xMq1B8W", judul: "Testimoni Jamaah — Pelayanan Terbaik" },
-  { id: "Qk5DktFFIOE", judul: "Testimoni Jamaah — Kesan Beribadah" },
-  { id: "M7lc1UVf-VE", judul: "Testimoni Jamaah — Keluarga Berangkat Bersama" },
-  { id: "dQw4w9WgXcQ", judul: "Testimoni Jamaah — Perjalanan Pertama" },
-  { id: "tgbNymZ7vqY", judul: "Testimoni Jamaah — Momen Berharga" },
-  { id: "CKX8y9ZkYQM", judul: "Testimoni Jamaah — Kebersamaan Keluarga" },
+  { id: "AUGsCL3xBCA", judul: "Umrah Dua Kali & Empat Malam di Madinah yang Berkesan" },
+  { id: "IiinsNvVXDo", judul: "Pasien Cuci Darah Tetap Nyaman Beribadah" },
+  { id: "Qy62gmBwNVg", judul: "Pengalaman Manasik Akbar di Jakarta Islamic Center" },
+  { id: "WqOr8y32mA8", judul: "Pengalaman Jamaah Bekasi ke Tanah Suci", mulaiDetik: 50 },
+  { id: "gEnofw5NNbM", judul: "Kisah Puas Jemaah di Reuni Akbar" },
+  { id: "dzb49Owtnlk", judul: "Pengalaman Ibadah Nyaman Bersama Rombongan", mulaiDetik: 117 },
 ];
 
 // Slide background hero (contoh dari public/images)
 const heroSlides = [
-  "/images/Banner Home.png",
-  "/images/gallery/foto depan kabah.png",
-  "/images/gallery/samiratravelagiumrah.webp",
-  "/images/gallery/umrahjamaah.jpeg",
+  "/images/home-slide/samira-travel-umrah-banner.png",
+  "/images/perjalanan/samira-travel-memori-depan-kabah.webp",
+  "/images/perjalanan/samira-travel-perjalanan-dokumentasi-1.webp",
+  "/images/perjalanan/samira-travel-memori-depan-kabah.webp",
   "/images/placeholder-umrah.svg",
 ];
 
@@ -243,13 +243,14 @@ useHead({
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Layanan Umrah</span>
+            <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Layanan Spesial Umrah</span>
             <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
               Umrah Dulu, Bayar Belakangan
             </h2>
             <p class="mt-5 leading-relaxed text-slate-600">
-              Kami mendampingi setiap langkah ibadah umrah Anda — mulai dari pengurusan visa,
-              akomodasi, hingga bimbingan ibadah — agar Anda fokus beribadah dengan tenang.
+              Samira Travel memudahkan Anda yang ingin berangkat umrah melalui promo Layanan Spesial
+              Umrah ini — lengkap dengan pengurusan visa, akomodasi, dan bimbingan ibadah, sehingga
+              Anda bisa fokus beribadah dengan tenang.
             </p>
             <ul class="mt-6 space-y-3 text-sm text-slate-700">
               <li class="flex items-center gap-3">
@@ -277,26 +278,25 @@ useHead({
                 Bimbingan Muthawif &amp; pembinaan ibadah
               </li>
             </ul>
-            <NuxtLink
-              to="/paket-umrah"
-              class="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-3 text-sm font-bold text-white transition hover:from-secondary-600 hover:to-secondary-800"
+            <a
+              :href="`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Assalamualaikum, saya ingin konsultasi umrah')}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 inline-flex items-center rounded-full bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-secondary-900/30 transition hover:from-secondary-600 hover:to-secondary-800"
             >
-              Lihat Paket Umrah
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </NuxtLink>
+              Konsultasi Sekarang!
+            </a>
           </div>
           <div class="relative order-first lg:order-none">
             <img
-              src="/images/placeholder-umrah.svg"
-              alt="Umrah Samira Travel"
+              src="/images/promo/samira-umrah-travel-umrah-promo-besar.webp"
+              alt="Promo Layanan Spesial Umrah Samira Travel"
               class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
-              @click="openZoom('/images/placeholder-umrah.svg', 'Umrah Samira Travel')"
+              @click="openZoom('/images/promo/samira-umrah-travel-umrah-promo-besar.webp', 'Promo Layanan Spesial Umrah')"
             />
             <div class="absolute -bottom-6 -left-4 rounded-2xl bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-4 text-white shadow-lg sm:-left-6">
-              <p class="text-3xl font-extrabold">100%</p>
-              <p class="text-sm font-medium">Izin Resmi Kemenag</p>
+              <p class="text-2xl font-extrabold">DP 1.5JT</p>
+              <p class="text-sm font-medium">Bayar Belakangan</p>
             </div>
           </div>
         </div>
@@ -349,7 +349,7 @@ useHead({
           </p>
         </div>
         <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
-          <VideoEmbed v-for="v in videoTestimoni" :key="v.id" :video-id="v.id" :judul="v.judul" />
+          <VideoEmbed v-for="v in videoTestimoni" :key="v.id" :video-id="v.id" :judul="v.judul" :mulai-detik="v.mulaiDetik ?? 0" />
         </div>
       </div>
     </section>
@@ -380,10 +380,7 @@ useHead({
             class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             loading="lazy"
           />
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-            <span class="text-xs font-bold text-white sm:text-sm">🕋 Umrah</span>
-          </div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
         </div>
       </div>
     </section>

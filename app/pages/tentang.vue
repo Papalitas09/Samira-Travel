@@ -18,23 +18,29 @@ useHead({
 <template>
   <div>
     <!-- Page header -->
-    <section class="bg-primary-100 py-16 text-primary-950">
-      <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <nav class="mb-4 flex items-center justify-center gap-1.5 text-sm text-primary-700" aria-label="Breadcrumb">
-          <NuxtLink to="/" class="inline-flex items-center gap-1 font-semibold transition hover:text-secondary-700">
+    <section class="relative overflow-hidden py-24 text-white lg:py-28">
+      <img
+        src="/images/perjalanan/samira-travel-perjalanan-dokumentasi-2.webp"
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-primary-950/70"></div>
+      <div class="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <nav class="mb-4 flex items-center justify-center gap-1.5 text-sm text-white/80" aria-label="Breadcrumb">
+          <NuxtLink to="/" class="inline-flex items-center gap-1 font-semibold transition hover:text-white">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10" />
             </svg>
             Beranda
           </NuxtLink>
-          <svg class="h-3.5 w-3.5 text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <svg class="h-3.5 w-3.5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-          <span class="font-bold text-secondary-700" aria-current="page">Tentang Kami</span>
+          <span class="font-bold text-white" aria-current="page">Tentang Kami</span>
         </nav>
         <h1 class="text-4xl font-extrabold sm:text-5xl">Tentang Kami</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-slate-600">Mengenal lebih dekat {{ site.name }}</p>
-        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-500 to-transparent"></div>
+        <p class="mx-auto mt-4 max-w-2xl text-white/85">Mengenal lebih dekat {{ site.name }}</p>
+        <div class="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-secondary-400 to-transparent"></div>
       </div>
     </section>
 
@@ -42,10 +48,10 @@ useHead({
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <img
-          src="/images/gallery/SamiraTravelBersama.webp"
+          src="/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-1.webp"
           alt="Tentang Samira Travel"
           class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl lg:order-2"
-          @click="openZoom('/images/gallery/SamiraTravelBersama.webp', 'Tentang Samira Travel')"
+          @click="openZoom('/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-1.webp', 'Tentang Samira Travel')"
         />
         <div class="lg:order-1">
           <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Siapa Kami</span>
@@ -67,10 +73,10 @@ useHead({
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-2">
           <img
-            src="/images/CEO.png"
+            src="/images/Other/founder-samira-travel.webp"
             alt="Perjalanan Samira Travel"
             class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
-            @click="openZoom('/images/CEO.png', 'Perjalanan Samira Travel')"
+            @click="openZoom('/images/Other/founder-samira-travel.webp', 'Perjalanan Samira Travel')"
           />
           <div>
             <span class="text-sm font-bold uppercase tracking-widest text-secondary-600">Sejarah Kami</span>
