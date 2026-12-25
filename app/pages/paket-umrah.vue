@@ -127,7 +127,7 @@ const paketTerfilter = computed(() =>
     <!-- Page header -->
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
-        src="/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-2.webp"
+        src="/images/header-image/paket-umrah-samira-travel-banner.webp"
         alt=""
         class="absolute inset-0 h-full w-full object-cover"
       />

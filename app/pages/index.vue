@@ -4,7 +4,14 @@ import packagesData from "../data/packages.json";
 
 const paketUmrah = packagesData.filter((p) => p.kategori === "umrah");
 
-const paketUmrahPreview = paketUmrah.slice(0, 4);
+const paketUmrahPreview = computed(() => {
+  const termurah = [...paketUmrah].sort((a, b) => a.hargaMulai - b.hargaMulai).slice(0, 2);
+  const plusWisata = paketUmrah
+    .filter((p) => p.jenis === "plus-wisata")
+    .sort((a, b) => a.hargaMulai - b.hargaMulai)
+    .slice(0, 2);
+  return [...termurah, ...plusWisata];
+});
 
 const badgeMuri = [
   {
@@ -24,12 +31,12 @@ const badgeMuri = [
 const { openZoom } = useImageZoom();
 
 const galeriPreview = [
-  "/images/perjalanan/samira-travel-memori-depan-kabah.webp",
   "/images/perjalanan/samira-travel-perjalanan-4.webp",
   "/images/perjalanan/samira-travel-perjalanan-5.webp",
   "/images/perjalanan/samira-travel-perjalanan-dokumentasi-1.webp",
   "/images/perjalanan/samira-travel-perjalanan-dokumentasi-2.webp",
   "/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-3.webp",
+  "/images/Other/samira-travel-dokumentasi-akad-2.webp",
 ].slice(0, 6);
 
 const videoTestimoni = [
@@ -43,11 +50,10 @@ const videoTestimoni = [
 
 // Slide background hero (contoh dari public/images)
 const heroSlides = [
-  "/images/home-slide/samira-travel-umrah-banner.png",
-  "/images/perjalanan/samira-travel-memori-depan-kabah.webp",
-  "/images/perjalanan/samira-travel-perjalanan-dokumentasi-1.webp",
-  "/images/perjalanan/samira-travel-memori-depan-kabah.webp",
-  "/images/placeholder-umrah.svg",
+  "/images/header-image/samira-travel-umrah-banner.png",
+  "/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-1.webp",
+  "/images/perjalanan/samira-travel-plus-wisata.webp",
+  "/images/perjalanan/samira-travel-perjalanan-5.webp",
 ];
 
 const heroIndex = ref(0);
@@ -181,10 +187,10 @@ useHead({
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <div class="relative">
           <img
-            src="/images/placeholder-umrah.svg"
-            alt="Samira Travel"
+            src="/images/perjalanan/samira-travel-plus-wisata.webp"
+            alt="Perjalanan Ibadah Samira Travel"
             class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
-            @click="openZoom('/images/placeholder-umrah.svg', 'Samira Travel')"
+            @click="openZoom('/images/perjalanan/samira-travel-plus-wisata.webp', 'Perjalanan Ibadah Samira Travel')"
           />
           <div class="absolute -bottom-6 -right-4 rounded-2xl bg-gradient-to-br from-secondary-500 to-secondary-700 px-6 py-4 text-white shadow-lg sm:-right-6">
             <p class="text-3xl font-extrabold">5.000+</p>
@@ -331,7 +337,7 @@ useHead({
         </div>
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
-          <CostCard v-for="p in paketUmrahPreview" :key="p.id" :jadwal="p" kompak />
+          <CostCard v-for="p in paketUmrahPreview" :key="p.id" :jadwal="p" kompak :tampilkan-badge="false" />
         </div>
       </div>
     </section>

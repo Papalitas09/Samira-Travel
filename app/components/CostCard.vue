@@ -9,13 +9,15 @@ const props = defineProps<{
     judul: string;
     poster: string;
     berangkat: string;
-    pulang: string;
     hari: number;
     maskapai: string;
     bandara: string;
     hargaMulai: number;
+    jenis?: string;
   };
   kompak?: boolean;
+  /** Tampilkan badge kategori di pojok kiri atas poster. Default true. */
+  tampilkanBadge?: boolean;
 }>();
 
 const { trackEvent } = useAnalytics();
@@ -37,6 +39,58 @@ const formatTanggal = (iso: string) =>
     month: "long",
     year: "numeric",
   }).format(new Date(iso));
+
+const labelKategori = computed(() => {
+  if (props.tampilkanBadge === false) return null;
+  const map: Record<string, string> = {
+    reguler: "Reguler",
+    "plus-wisata": "Plus Wisata",
+    spesial: "Spesial",
+    khusus: "Haji Khusus",
+    furoda: "Haji Furoda",
+  };
+  return map[props.jadwal.jenis ?? ""] ?? null;
+});
+
+/**
+ * Keberangkatan bisa berupa satu tanggal, atau beberapa tanggal dipisah koma.
+ * Dikelompokkan per bulan lalu dirangkai hari-harinya, misal:
+ * "2, 6, 7, 8, 9 Januari 2027"
+ */
+const daftarKeberangkatan = computed(() => {
+  const raw = props.jadwal.berangkat ?? "";
+  const daftar = raw
+    .split(",")
+    .map((t) => t.trim())
+    .filter((t) => t && !Number.isNaN(new Date(t).getTime()))
+    .map((t) => new Date(t))
+    .sort((a, b) => a.getTime() - b.getTime());
+
+  if (daftar.length === 0) return [];
+
+  // Kelompokkan berdasarkan bulan + tahun
+  const grup = new Map<string, number[]>();
+  const labelBulan = new Map<string, string>();
+
+  for (const d of daftar) {
+    const key = `${d.getFullYear()}-${d.getMonth()}`;
+    if (!grup.has(key)) {
+      grup.set(key, []);
+      labelBulan.set(
+        key,
+        new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(d),
+      );
+    }
+    grup.get(key)!.push(d.getDate());
+  }
+
+  // Sortir grup berdasarkan waktu
+  const keys = [...grup.keys()].sort();
+  return keys.map((key) => {
+    const hari = grup.get(key)!.sort((a, b) => a - b);
+    return `${hari.join(", ")} ${labelBulan.get(key)}`;
+  });
+});
 </script>
 
 <template>
@@ -56,6 +110,12 @@ const formatTanggal = (iso: string) =>
         loading="lazy"
       />
       <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+      <span
+        v-if="labelKategori"
+        class="absolute left-3 top-3 inline-flex items-center rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm"
+      >
+        {{ labelKategori }}
+      </span>
       <div class="absolute inset-x-0 bottom-0" :class="kompak ? 'p-3' : 'p-4'">
         <span class="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-primary-800 shadow-sm">
           <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -83,18 +143,14 @@ const formatTanggal = (iso: string) =>
           </span>
           <span class="leading-snug">
             <span class="block text-[11px] text-slate-400">Keberangkatan</span>
-            <span class="font-semibold text-slate-700">{{ formatTanggal(jadwal.berangkat) }}</span>
-          </span>
-        </p>
-        <p class="flex items-start gap-2">
-          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </span>
-          <span class="leading-snug">
-            <span class="block text-[11px] text-slate-400">Pulang</span>
-            <span class="font-semibold text-slate-700">{{ formatTanggal(jadwal.pulang) }}</span>
+            <span class="font-semibold text-slate-700">
+              <template v-if="daftarKeberangkatan.length > 1">
+                <span v-for="(g, i) in daftarKeberangkatan" :key="g" class="block">
+                  {{ g }}<span v-if="i < daftarKeberangkatan.length - 1">;</span>
+                </span>
+              </template>
+              <template v-else>{{ daftarKeberangkatan[0] }}</template>
+            </span>
           </span>
         </p>
       </div>

@@ -11,7 +11,6 @@ useHead({
 });
 
 const fotoPerjalanan = [
-  { src: "/images/perjalanan/samira-travel-memori-depan-kabah.webp", kategori: "perjalanan" },
   { src: "/images/perjalanan/samira-travel-perjalanan-4.webp", kategori: "perjalanan" },
   { src: "/images/perjalanan/samira-travel-perjalanan-5.webp", kategori: "perjalanan" },
   { src: "/images/perjalanan/samira-travel-perjalanan-dokumentasi-1.webp", kategori: "perjalanan" },
@@ -26,14 +25,19 @@ const fotoPerjalanan = [
 ];
 
 const fotoLainnya = [
+  { src: "/images/promo/promo-umrah-dp-murah-samira-travel.webp", kategori: "lainnya" },
   { src: "/images/promo/promo-umrah-samira-travel-yessi.webp", kategori: "lainnya" },
   { src: "/images/promo/samira-travel-umrah-promo-dp-setengah-juta.webp", kategori: "lainnya" },
   { src: "/images/promo/samira-travel-umrah-promo.webp", kategori: "lainnya" },
   { src: "/images/promo/samira-travel-umrah-yessi-sri-wahyuni.webp", kategori: "lainnya" },
   { src: "/images/promo/samira-umrah-travel-umrah-promo-besar.webp", kategori: "lainnya" },
+  { src: "/images/header-image/samira-travel-umrah-dulu-bayar-belakangan-banner.webp", kategori: "lainnya" },
   { src: "/images/Other/samira-travel-dokumentasi.webp", kategori: "lainnya" },
   { src: "/images/Other/samira-travel-dokumentasi-akad-1.webp", kategori: "lainnya" },
   { src: "/images/Other/samira-travel-dokumentasi-akad-2.webp", kategori: "lainnya" },
+  { src: "/images/Other/samira-travel-dokumentasi-akad-3.webp", kategori: "lainnya" },
+  { src: "/images/Other/samira-travel-dokumentasi-akad-4.webp", kategori: "lainnya" },
+  { src: "/images/Other/samira-travel-dokumentasi-akad-5.webp", kategori: "lainnya" },
   { src: "/images/Other/samira-travel-foto-bersama-mitra-1.webp", kategori: "lainnya" },
   { src: "/images/Other/samira-travel-foto-bersama-mitra-2.webp", kategori: "lainnya" },
 ];
@@ -117,7 +121,7 @@ const videoTerfilter = computed(() => {
     <!-- Page header -->
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
-        src="/images/home-slide/samira-travel-umrah-banner.png"
+        src="/images/header-image/galeri-video-samira-travel-banner.webp"
         alt=""
         class="absolute inset-0 h-full w-full object-cover"
       />
