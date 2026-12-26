@@ -3,16 +3,26 @@ import site from "../data/site.json";
 
 const { trackEvent } = useAnalytics();
 
-useHead({
-  title: "Kontak — Samira Travel",
-  meta: [
-    {
-      name: "description",
-      content: "Hubungi Samira Travel melalui WhatsApp, Instagram, TikTok, Facebook, dan YouTube. Kami siap melayani pendaftaran Umrah Anda.",
-    },
-    { property: "og:title", content: "Kontak — Samira Travel" },
-  ],
-});
+useHead(
+  useSeo({
+    title: "Kontak — Samira Travel Internasional",
+    description:
+      "Hubungi Samira Travel Internasional melalui WhatsApp, Instagram, TikTok, Facebook, dan YouTube. Kami siap melayani pendaftaran Umrah & Haji Anda.",
+    keywords:
+      "kontak samira travel, konsultasi umrah, wa travel umrah, hubungi samira travel, alamat samira travel",
+    path: "/kontak",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://samiratravelinternasional.my.id/" },
+          { "@type": "ListItem", position: 2, name: "Kontak", item: "https://samiratravelinternasional.my.id/kontak" },
+        ],
+      },
+    ],
+  }),
+);
 
 // Data form konsultasi
 const nama = ref("");
@@ -43,8 +53,8 @@ function kirimWA() {
     <!-- Page header -->
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
-        src="/images/perjalanan/samira-travel-perjalanan-dokumentasi-3.webp"
-        alt=""
+        src="/images/header-image/kontak-samira-travel-banner.webp"
+        alt="Banner Kontak Samira Travel Internasional"
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-primary-950/70"></div>

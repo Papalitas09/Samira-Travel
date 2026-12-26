@@ -3,16 +3,26 @@ import site from "../data/site.json";
 
 const { openZoom } = useImageZoom();
 
-useHead({
-  title: "Tentang Kami — Samira Travel",
-  meta: [
-    {
-      name: "description",
-      content: "Kenali Samira Travel lebih dekat: visi, misi, nilai, dan keunggulan agen travel Umrah yang berizin resmi Kemenag.",
-    },
-    { property: "og:title", content: "Tentang Kami — Samira Travel" },
-  ],
-});
+useHead(
+  useSeo({
+    title: "Tentang Kami — Samira Travel Internasional",
+    description:
+      "Kenali Samira Travel Internasional lebih dekat: visi, misi, sejarah, dan keunggulan agen travel Umrah & Haji yang berizin resmi Kemenag.",
+    keywords:
+      "tentang samira travel, samira travel internasional, travel umrah terpercaya, agen umrah resmi, ppiu kemenag, sejarah samira travel",
+    path: "/tentang",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://samiratravelinternasional.my.id/" },
+          { "@type": "ListItem", position: 2, name: "Tentang Kami", item: "https://samiratravelinternasional.my.id/tentang" },
+        ],
+      },
+    ],
+  }),
+);
 </script>
 
 <template>
@@ -21,7 +31,7 @@ useHead({
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
         src="/images/header-image/tentang-samira-travel-banner.webp"
-        alt=""
+        alt="Banner Tentang Samira Travel Internasional — Agen Travel Umrah & Haji"
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-primary-950/70"></div>
@@ -49,7 +59,7 @@ useHead({
       <div class="grid items-center gap-12 lg:grid-cols-2">
         <img
           src="/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-1.webp"
-          alt="Tentang Samira Travel"
+          alt="Tentang Samira Travel Internasional — Perjalanan Ibadah Umrah"
           class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl lg:order-2"
           @click="openZoom('/images/perjalanan/samira-travel-umrah-perjalanan-dokumentasi-1.webp', 'Tentang Samira Travel')"
         />
@@ -74,7 +84,7 @@ useHead({
         <div class="grid items-center gap-12 lg:grid-cols-2">
           <img
             src="/images/Other/founder-samira-travel.webp"
-            alt="Perjalanan Samira Travel"
+            alt="Founder Samira Travel Internasional H. Fauzi Wahyu Muntoro"
             class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
             @click="openZoom('/images/Other/founder-samira-travel.webp', 'Perjalanan Samira Travel')"
           />

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samiratravel.id/sitemap.xml
+# Blokir rute internal Nuxt yang tidak perlu diindeks
+Disallow: /_nuxt/
+Allow: /images/
+
+Sitemap: https://samiratravelinternasional.my.id/sitemap.xml

@@ -56,6 +56,14 @@ const heroSlides = [
   "/images/perjalanan/samira-travel-perjalanan-5.webp",
 ];
 
+// Alt text deskriptif per slide (untuk SEO gambar)
+const heroAlt = [
+  "Banner Umrah Samira Travel Internasional",
+  "Dokumentasi jamaah umrah Samira Travel di Tanah Suci",
+  "Perjalanan ibadah Umrah Plus Wisata Samira Travel",
+  "Suasana perjalanan ibadah umrah jamaah Samira Travel",
+];
+
 const heroIndex = ref(0);
 let heroTimer: ReturnType<typeof setInterval> | null = null;
 
@@ -86,16 +94,77 @@ onBeforeUnmount(() => {
   stopHeroSlider();
 });
 
-useHead({
-  title: "Beranda — Samira Travel",
-  meta: [
-    {
-      name: "description",
-      content: "Samira Travel agen travel Umrah dan Haji terpercaya. Paket lengkap, bimbingan ibadah, hotel dekat Masjid, dan izin resmi Kemenag.",
-    },
-    { property: "og:title", content: "Beranda — Samira Travel" },
-  ],
-});
+useHead(
+  useSeo({
+    title: "Samira Travel Internasional — Agen Travel Umrah & Haji Terpercaya",
+    description:
+      "Samira Travel Internasional adalah agen travel Umrah dan Haji terpercaya dengan paket lengkap, bimbingan ibadah, hotel dekat Masjidil Haram & Masjid Nabawi, serta izin resmi Kemenag. Promo Umrah murah dengan DP ringan.",
+    keywords:
+      "umrah, haji, samira travel, samira travel internasional, promo umrah, paket umrah, travel umrah jakarta, travel haji, umrah murah, haji khusus, haji furoda",
+    path: "/",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Samira Travel Internasional — Agen Travel Umrah & Haji Terpercaya",
+        description:
+          "Agen travel Umrah dan Haji terpercaya dengan paket lengkap, bimbingan ibadah, dan izin resmi Kemenag.",
+        url: "https://samiratravelinternasional.my.id/",
+        inLanguage: "id-ID",
+        isPartOf: {
+          "@type": "WebSite",
+          name: "Samira Travel Internasional",
+          url: "https://samiratravelinternasional.my.id/",
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://samiratravelinternasional.my.id/" },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Apa saja syarat untuk mendaftar Umrah melalui Samira Travel?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Anda memerlukan paspor dengan masa berlaku minimal 8 bulan, pas foto sesuai ketentuan Kemenag, serta dokumen pendukung lainnya. Tim Samira Travel akan membantu mengurus visa dan dokumen.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Apakah harga paket sudah termasuk semua biaya?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Ya, harga paket sudah termasuk visa, tiket pesawat pulang-pergi, hotel dekat Masjid, transportasi, konsumsi, serta bimbingan ibadah.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Bagaimana cara pembayaran dan apakah ada cicilan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Pembayaran dilakukan secara tunai atau transfer bank, dan tersedia skema cicilan (umrah dulu, bayar belakangan) sesuai kebijakan paket yang dipilih.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Apakah Samira Travel berizin resmi?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Ya, Samira Travel terdaftar dan memiliki izin resmi dari Kementerian Agama RI (Kemenag) sebagai Penyelenggara Perjalanan Ibadah Umrah (PPIU).",
+            },
+          },
+        ],
+      },
+    ],
+  }),
+);
 </script>
 
 <template>
@@ -110,7 +179,7 @@ useHead({
           class="absolute inset-0 transition-opacity duration-1000"
           :class="i === heroIndex ? 'opacity-100' : 'opacity-0'"
         >
-          <img :src="slide" alt="Suasana Samira Travel" class="h-full w-full object-cover" loading="eager" />
+          <img :src="slide" :alt="heroAlt[i]" class="h-full w-full object-cover" loading="eager" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-b from-primary-950/75 via-primary-950/55 to-primary-950/80"></div>
       </div>
@@ -188,7 +257,7 @@ useHead({
         <div class="relative">
           <img
             src="/images/perjalanan/samira-travel-plus-wisata.webp"
-            alt="Perjalanan Ibadah Samira Travel"
+            alt="Perjalanan Ibadah Umrah Samira Travel Internasional"
             class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
             @click="openZoom('/images/perjalanan/samira-travel-plus-wisata.webp', 'Perjalanan Ibadah Samira Travel')"
           />
@@ -296,7 +365,7 @@ useHead({
           <div class="relative order-first lg:order-none">
             <img
               src="/images/promo/samira-umrah-travel-umrah-promo-besar.webp"
-              alt="Promo Layanan Spesial Umrah Samira Travel"
+              alt="Promo Umrah DP murah Samira Travel Internasional"
               class="aspect-[4/3] w-full cursor-zoom-in rounded-3xl object-cover shadow-xl"
               @click="openZoom('/images/promo/samira-umrah-travel-umrah-promo-besar.webp', 'Promo Layanan Spesial Umrah')"
             />
@@ -382,7 +451,7 @@ useHead({
         >
           <img
             :src="f"
-            :alt="`Galeri Samira Travel ${i + 1}`"
+            :alt="`Dokumentasi Perjalanan Umrah Samira Travel ${i + 1}`"
             class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             loading="lazy"
           />

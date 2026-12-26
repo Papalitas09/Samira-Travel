@@ -1,16 +1,26 @@
 <script setup lang="ts">
 import packagesData from "../data/packages.json";
 
-useHead({
-  title: "Paket Haji — Samira Travel",
-  meta: [
-    {
-      name: "description",
-      content: "Pilih paket Haji Samira Travel: Haji Khusus dan Haji Furoda. Bimbingan manasik, hotel dekat Masjid, dan visa resmi.",
-    },
-    { property: "og:title", content: "Paket Haji — Samira Travel" },
-  ],
-});
+useHead(
+  useSeo({
+    title: "Paket Haji — Samira Travel Internasional",
+    description:
+      "Pilih paket Haji Samira Travel Internasional: Haji Khusus dan Haji Furoda. Bimbingan manasik, hotel dekat Masjid, dan visa resmi.",
+    keywords:
+      "paket haji, haji khusus, haji furoda, biaya haji, haji plus, travel haji, samira travel, haji murah",
+    path: "/paket-haji",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://samiratravelinternasional.my.id/" },
+          { "@type": "ListItem", position: 2, name: "Paket Haji", item: "https://samiratravelinternasional.my.id/paket-haji" },
+        ],
+      },
+    ],
+  }),
+);
 
 const paketHaji = packagesData.filter((p) => p.kategori === "haji");
 
@@ -35,7 +45,7 @@ const paketTerfilter = computed(() =>
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
         src="/images/header-image/paket-haji-samira-travel-banner.webp"
-        alt=""
+        alt="Banner Paket Haji Samira Travel Internasional"
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-primary-950/70"></div>

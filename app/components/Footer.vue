@@ -17,7 +17,7 @@ const quickLinks = [
   { to: "/kontak", label: "Kontak" },
 ];
 
-const socials = [
+const socials: { key: keyof typeof site.social; icon: string }[] = [
   { key: "instagram", icon: "instagram" },
   { key: "tiktok", icon: "tiktok" },
   { key: "facebook", icon: "facebook" },
@@ -32,7 +32,7 @@ const socials = [
         <!-- Brand -->
         <div class="md:col-span-2">
           <NuxtLink to="/" class="inline-flex">
-            <img src="/images/logo/logo.webp" alt="Logo Samira Travel" class="h-8 w-auto sm:h-9 md:h-10 lg:h-11" />
+            <img src="/images/logo/logo.webp" alt="Logo Samira Travel Internasional" class="h-8 w-auto sm:h-9 md:h-10 lg:h-11" />
           </NuxtLink>
           <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-500">
             {{ site.description }}

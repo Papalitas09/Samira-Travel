@@ -7,7 +7,15 @@ function handleSocialClick(key: string) {
   trackEvent("click_social", { media: key });
 }
 
-const contactCards = [
+const contactCards: Array<{
+  key: keyof typeof site.social;
+  judul: string;
+  desc: string;
+  hint?: string;
+  warna: string;
+  icon: string;
+  featured?: boolean;
+}> = [
   {
     key: "whatsapp",
     judul: "WhatsApp",

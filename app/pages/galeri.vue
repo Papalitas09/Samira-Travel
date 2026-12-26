@@ -1,14 +1,24 @@
 <script setup lang="ts">
-useHead({
-  title: "Galeri & Video — Samira Travel",
-  meta: [
-    {
-      name: "description",
-      content: "Dokumentasi galeri foto dan video perjalanan ibadah Umrah jamaah Samira Travel.",
-    },
-    { property: "og:title", content: "Galeri & Video — Samira Travel" },
-  ],
-});
+useHead(
+  useSeo({
+    title: "Galeri & Video — Samira Travel Internasional",
+    description:
+      "Dokumentasi galeri foto dan video perjalanan ibadah Umrah dan Haji jamaah Samira Travel Internasional.",
+    keywords:
+      "galeri umrah, video umrah, dokumentasi jamaah, video testimoni umrah, samira travel, foto umrah",
+    path: "/galeri",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://samiratravelinternasional.my.id/" },
+          { "@type": "ListItem", position: 2, name: "Galeri & Video", item: "https://samiratravelinternasional.my.id/galeri" },
+        ],
+      },
+    ],
+  }),
+);
 
 const fotoPerjalanan = [
   { src: "/images/perjalanan/samira-travel-perjalanan-4.webp", kategori: "perjalanan" },
@@ -54,14 +64,21 @@ const fotoPrestasi = [
 
 const semuaFoto = [...fotoPerjalanan, ...fotoPrestasi, ...fotoLainnya];
 
-const videoPenghargaan = [
+type VideoItem = {
+  id: string;
+  judul: string;
+  kategori: string | string[];
+  mulaiDetik?: number;
+};
+
+const videoPenghargaan: VideoItem[] = [
   { id: "R2VNYpLhiZE", judul: "Guinness World Records Samira Travel", kategori: "penghargaan" },
   { id: "nWEBZHw7okg", judul: "Rekor MURI Jamaah Terbanyak Samira Travel", kategori: "penghargaan" },
   { id: "9ONwM35Re7Q", judul: "Rekor MURI Pembacaan Lafal Talbiyah Masal", kategori: "penghargaan" },
   { id: "auKT28DDX2Y", judul: "Penghargaan APSI 2026", kategori: "penghargaan" },
 ];
 
-const videoPerjalanan = [
+const videoPerjalanan: VideoItem[] = [
   { id: "2x5e3He4N_M", judul: "Perjalanan Samira Travel 1", kategori: "perjalanan" },
   { id: "MU8th-jkl7E", judul: "Perjalanan Samira Travel 2", kategori: "perjalanan" },
   { id: "rpnHq4iVBsI", judul: "Perjalanan Samira Travel 3", kategori: "perjalanan" },
@@ -73,7 +90,7 @@ const videoPerjalanan = [
   { id: "C-cTXHf85cs", judul: "Perjalanan Samira Travel 9", kategori: "perjalanan" },
 ];
 
-const videoTestimoni = [
+const videoTestimoni: VideoItem[] = [
   { id: "AUGsCL3xBCA", judul: "Umrah Dua Kali & Empat Malam di Madinah yang Berkesan", kategori: "testimoni" },
   { id: "IiinsNvVXDo", judul: "Pasien Cuci Darah Tetap Nyaman Beribadah", kategori: "testimoni" },
   { id: "Qy62gmBwNVg", judul: "Pengalaman Manasik Akbar di Jakarta Islamic Center", kategori: "testimoni" },
@@ -122,7 +139,7 @@ const videoTerfilter = computed(() => {
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
         src="/images/header-image/galeri-video-samira-travel-banner.webp"
-        alt=""
+        alt="Banner Galeri Video Perjalanan Ibadah Samira Travel Internasional"
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-primary-950/70"></div>

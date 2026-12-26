@@ -52,6 +52,15 @@ const labelKategori = computed(() => {
   return map[props.jadwal.jenis ?? ""] ?? null;
 });
 
+const altPoster = computed(() => {
+  const judul = props.jadwal.judul;
+  const jenis = props.jadwal.jenis ?? "";
+  if (jenis === "khusus" || jenis === "furoda") {
+    return `Paket Haji ${judul} Samira Travel Internasional`;
+  }
+  return `Paket Umrah ${judul} Samira Travel Internasional`;
+});
+
 /**
  * Keberangkatan bisa berupa satu tanggal, atau beberapa tanggal dipisah koma.
  * Dikelompokkan per bulan lalu dirangkai hari-harinya, misal:
@@ -105,7 +114,7 @@ const daftarKeberangkatan = computed(() => {
     >
       <img
         :src="jadwal.poster"
-        :alt="jadwal.judul"
+        :alt="altPoster"
         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         loading="lazy"
       />

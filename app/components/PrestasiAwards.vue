@@ -2,12 +2,12 @@
 const { openZoom } = useImageZoom();
 
 const photos = [
-  { src: "/images/penghargaan/rekor-muri-jamaah-terbanyak-masa-pandemi.webp", alt: "Rekor MURI Jamaah Terbanyak", label: "Rekor MURI Jamaah Terbanyak" },
-  { src: "/images/penghargaan/rekor-muri-lafal-talbiyah-terbanyak.webp", alt: "Rekor MURI Pembacaan Lafal Talbiyah Masal", label: "Rekor MURI Pembacaan Lafal Talbiyah Masal" },
-  { src: "/images/penghargaan/rekor-muri-jamaah-terbanyak-satu-tahun.webp", alt: "Rekor MURI Jamaah Terbanyak Satu Tahun", label: "Rekor MURI Jamaah Terbanyak Satu Tahun" },
-  { src: "/images/penghargaan/saudia-best-umroh-travel-partner-2025.webp", alt: "Penghargaan Saudia Best Umroh Travel Partner", label: "Saudia Best Umroh Travel Partner 2025" },
-  { src: "/images/penghargaan/World Record.webp", alt: "Keberangkatan jemaah Samira Travel", label: "World Record Guinness" },
-  { src: "/images/penghargaan/apsi-2026-jamaah-terbanyaak.webp", alt: "Penghargaan APSI", label: "Anugerah Perjalanan Suci Indonesia (APSI)" },
+  { src: "/images/penghargaan/rekor-muri-jamaah-terbanyak-masa-pandemi.webp", alt: "Rekor MURI Jamaah Terbanyak Masa Pandemi Samira Travel", label: "Rekor MURI Jamaah Terbanyak" },
+  { src: "/images/penghargaan/rekor-muri-lafal-talbiyah-terbanyak.webp", alt: "Rekor MURI Pembacaan Lafal Talbiyah Masal Samira Travel", label: "Rekor MURI Pembacaan Lafal Talbiyah Masal" },
+  { src: "/images/penghargaan/rekor-muri-jamaah-terbanyak-satu-tahun.webp", alt: "Rekor MURI Jamaah Terbanyak Satu Tahun Samira Travel", label: "Rekor MURI Jamaah Terbanyak Satu Tahun" },
+  { src: "/images/penghargaan/saudia-best-umroh-travel-partner-2025.webp", alt: "Penghargaan Saudia Best Umroh Travel Partner 2025 Samira Travel", label: "Saudia Best Umroh Travel Partner 2025" },
+  { src: "/images/penghargaan/World Record.webp", alt: "Keberangkatan jemaah Samira Travel Pecahkan Rekor Dunia", label: "World Record Guinness" },
+  { src: "/images/penghargaan/apsi-2026-jamaah-terbanyaak.webp", alt: "Penghargaan APSI 2026 Jamaah Umroh Terbanyak Samira Travel", label: "Anugerah Perjalanan Suci Indonesia (APSI)" },
 ];
 
 const carouselRef = ref<HTMLElement | null>(null);

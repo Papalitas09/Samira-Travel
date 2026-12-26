@@ -19,7 +19,7 @@ const poin = [
         <div class="aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200">
           <img
             :src="fotoPPIU"
-            alt="Legalisir PPIU Samira Travel"
+            alt="Izin Resmi PPIU Kemenag Samira Travel Internasional"
             class="h-full w-full object-contain object-center p-2"
             @click="openZoom(fotoPPIU, 'Legalisir PPIU Samira Travel')"
           />

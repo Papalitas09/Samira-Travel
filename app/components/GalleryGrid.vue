@@ -10,6 +10,11 @@ const labelKategori: Record<string, string> = {
   prestasi: "🏅 Prestasi",
   lainnya: "📄 Lainnya",
 };
+
+function altFoto(f: { src: string; kategori: string }, i: number) {
+  const kategori = f.kategori === "prestasi" ? "Prestasi" : "Perjalanan Ibadah Umrah";
+  return `${kategori} Samira Travel ${i + 1}`;
+}
 </script>
 
 <template>
@@ -22,7 +27,7 @@ const labelKategori: Record<string, string> = {
     >
       <img
         :src="f.src"
-        :alt="`Galeri Samira Travel ${i + 1}`"
+        :alt="altFoto(f, i)"
         class="h-full w-full object-cover transition duration-500 group-hover:scale-110"
         loading="lazy"
       />

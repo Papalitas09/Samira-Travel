@@ -2,16 +2,26 @@
 import packagesData from "../data/packages.json";
 import tipeData from "../data/tipe.json";
 
-useHead({
-  title: "Paket Umrah — Samira Travel",
-  meta: [
-    {
-      name: "description",
-      content: "Kenali tipe umrah Samira Travel dan pilih paket umrah yang sesuai: Reguler, Plus Wisata, atau Spesial. Semua sudah termasuk visa, tiket, hotel, dan bimbingan ibadah.",
-    },
-    { property: "og:title", content: "Paket Umrah — Samira Travel" },
-  ],
-});
+useHead(
+  useSeo({
+    title: "Paket Umrah — Samira Travel Internasional",
+    description:
+      "Pilih paket umrah sesuai kebutuhan Anda: Reguler, Plus Wisata, atau Spesial. Semua sudah termasuk visa, tiket, hotel dekat Masjid, dan bimbingan ibadah. Promo umrah murah dengan DP ringan.",
+    keywords:
+      "paket umrah, promo umrah, biaya umrah, umrah murah, paket umrah murah, umrah reguler, umrah plus wisata, umrah jakarta, travel umrah, samira travel",
+    path: "/paket-umrah",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://samiratravelinternasional.my.id/" },
+          { "@type": "ListItem", position: 2, name: "Paket Umrah", item: "https://samiratravelinternasional.my.id/paket-umrah" },
+        ],
+      },
+    ],
+  }),
+);
 
 const paketUmrah = packagesData.filter((p) => p.kategori === "umrah");
 
@@ -128,7 +138,7 @@ const paketTerfilter = computed(() =>
     <section class="relative overflow-hidden py-24 text-white lg:py-28">
       <img
         src="/images/header-image/paket-umrah-samira-travel-banner.webp"
-        alt=""
+        alt="Banner Paket Umrah Samira Travel Internasional"
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-primary-950/70"></div>
